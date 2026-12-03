@@ -46,6 +46,8 @@ import { faviconFor } from './draw.mjs';
 import { QUESTIONS, openNote, answerTurn, wantsSkip, endsChat, splitTurn, plain, stripNote, tourBeats, goalFrom, showcaseBeats } from './intro.mjs';
 import { SpeechText, CueFilter, VOICE_CUES, LISTEN_SECS, listenWait, listensAfter } from './speech.mjs';
 import { createSpeaker, voiceProblemText, voiceWhy } from './speaker.mjs';
+import { createKokoro } from './kokoro.mjs';
+import { studioUrl } from './voicestudio.mjs';
 import { LITE_BUDGET, LITE_TOOLS, LITE_TURNS, liteSystem } from './lite.mjs';
 import { handoffNote } from './quote.mjs';
 import { DELEGATE_MODES, SUBAGENTS, activeCrew, crewText, delegateNote, findSubagent } from './subagents.mjs';
@@ -267,6 +269,9 @@ let voiceProblemAt = 0;
 // Beats made on this computer (a Gemini voice's, or a Fish voice the app doesn't ship) are kept, so each voice
 // and model's are only made once.
 const BEAT_DIR = path.join(DATA_DIR, 'beats');
+// (adicionado) Kokoro, the local Portuguese voice (kokoro.mjs): opened when the local voice is picked.
+const kokoro = createKokoro({ base: studioUrl(), log: (kind, data) => logLine(kind, data) });
+process.on('exit', () => kokoro.stop());
 const speech = createSpeaker({
   beatStore: { read: (name) => readJson(path.join(BEAT_DIR, `${name}.json`)), write: (name, data) => writeJson(path.join(BEAT_DIR, `${name}.json`), data) },
   emit: (m) => ui(m),
@@ -275,6 +280,8 @@ const speech = createSpeaker({
   onProblem: (what) => {
     // VoiceStudio: said once a minute at most (it's local, so the reason is something they can fix now).
     if (what?.provider === 'voicestudio') {
+      // (adicionado) The Kokoro server closed or never opened: open it again; the next reply speaks.
+      if (kokoro.installed()) { kokoro.ensure(); return; }
       if (Date.now() - voiceProblemAt < 60_000) return;
       voiceProblemAt = Date.now();
       if (panelOpen) panel();
@@ -308,6 +315,7 @@ async function useTts(id, key) {
   if (speech.provider === id) speech.setKey(key);
 }
 aimSpeaker(tts().id);
+if (tts().local) kokoro.ensure().then((opened) => opened && kokoro.waitReady().then((ok) => ok && speech.checkLocal?.())).catch(() => {});
 // Read once, and again later if the keychain couldn't be read yet (locked at login, or its prompt unanswered): before,
 // one failed read left spoken replies off until the app restarted.
 const voiceKeysLoaded = retryLoad(async () => {
@@ -1870,6 +1878,7 @@ async function setTts(id) {
 
 // VoiceStudio checked now; when it isn't ready, the reason is said (and shown where it was asked from).
 async function studioReady() {
+  if (kokoro.installed()) { await kokoro.ensure().catch(() => false); await kokoro.waitReady(30_000); }
   const s = await speech.checkLocal();
   menu(); if (onboarding) obState();
   if (s.ok) return true;

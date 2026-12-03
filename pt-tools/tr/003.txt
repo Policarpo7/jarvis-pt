@@ -1,0 +1,231 @@
+720|Pegar uma chave de API {0}{1} (abre o seu navegador)
+721|Verificando a chave…
+723|Gemini, Google{0}. Abre o campo da chave
+724|Uau, conversa em tempo real!
+725|Clássico, então
+726|Baixando {0}%
+727|Baixando {0} MB
+728|Baixando…
+729|Verificando o download…
+730|Descompactando…
+731|Esperando… clique para cancelar
+732|O Claude leva um minuto
+733|Entre lá. Eu espero!
+734|Demorou demais. Tentar de novo?
+735|Hmm. Tentar de novo?
+736|Tá, parei.
+737|Uau, um cérebro!
+738|Não funcionou. Tente de novo.
+739|Já conectado!
+740|Clássico ou Ao vivo?
+741|Eu escuto logo depois.
+742|É só dizer oi!
+743|Leve e rápido!
+744|Copie e cole aqui
+745|As respostas faladas são cobradas na sua própria conta do Google AI Studio.
+746|Respostas nos meus balões
+747|Voz + texto
+748|A voz está ligada
+749|Precisa do VoiceStudio aberto
+750|Precisa de uma chave do {0}
+751|Também falado em voz alta
+752|O VoiceStudio está pronto{0}
+753|Manter a minha chave atual
+754|Usando a sua chave do Gemini. Usar outra
+755|Nova chave de API do {0}
+756|No modo Ao vivo eu respondo em tempo real com a voz do Gemini. Escolha a que você gostar.
+757|Texto, então!
+758|Voz, então!
+759|Tem uma chave do {0}?
+760|Essa chave não funcionou.
+761|Escolha a minha voz!
+762|Devo falar em voz alta?
+763|Me ligue em Outros ícones da bandeja do sistema
+764|Ouvindo…
+765|“{0}” + o seu círculo
+766|Vi o seu círculo!
+767|Agora tente circular!
+768|Te ouvi!
+769|Preciso do Microfone (passo 2) para te ouvir.
+770|Não entendi. Tentar de novo?
+771|Algo deu errado. Tentar de novo?
+772|Ainda não consigo te ouvir
+773|De novo?
+774|Aperte a tecla de falar, fale e aperte de novo (ou faça uma pausa) para enviar.
+775|Escolha teclas para estes e eles funcionam de qualquer lugar.
+776|Segure {0}
+777|Uau, chique.
+778|Toque {0}
+779|Toc, toc.
+780|O meu painel
+781|Experimente quando a minha voz terminar de baixar ({0}%).
+782|Baixe a minha voz no passo 2 para experimentar.
+783|Agora segure
+784| e circule algo enquanto pergunta
+785|Experimente:
+786|Enviar
+787| e diga oi
+788|Experimente: segure
+789|Aperte as teclas…
+790|Aperte a sua nova combinação
+791|Tente falar comigo!
+792|Pesquisar na web
+793|Respostas, com de onde vieram.
+794|Gráficos
+795|Números transformados em gráficos.
+796|Linhas do tempo
+797|Acontecimentos em ordem, num relance.
+798|Ciência
+799|Moléculas desenhadas a partir da fórmula.
+800|Modelos 3D
+801|Modelinhos que giram.
+802|Planos e listas
+803|Tarefas que te mantêm no rumo.
+804|Quer ver?
+805|Olhe a sua área de trabalho!
+806|Desenhando: {0}
+807|Tudo desenhado.
+808|Isso foi uma amostra!
+809|Hmm, isso não desenhou.
+810|Não consegui desenhar agora.
+811|Mostrado
+812| Desenhando
+813|Desenhando…
+814|Me mostra de novo
+815|A sua tecla de falar
+816|Aperte para falar comigo, de novo para enviar
+817|Segure para falar comigo. Circule algo para marcar
+818|Segure para falar comigo
+819|Toque e digite para mim
+820|A sua tecla de mostrar
+821|Perguntar sobre uma área da tela
+822|Todo o resto, na barra de menus
+823|Todo o resto, na bandeja do sistema
+824|Me ache na bandeja
+825|Me ache aqui embaixo
+826|Eu moro na sua barra de menus. Clique
+827|Eu moro na bandeja do sistema. Clique
+828|Eu moro na bandeja do sistema, no canto inferior direito da barra de tarefas. Clique
+829|Sem bandeja na sua área de trabalho? No GNOME, adicione a extensão <b>AppIndicator</b>. Ou abra o Jarvis de novo pelos seus apps: isso abre o meu painel.
+830|Não me vê? Clique na setinha <b>^</b> ao lado do relógio. Para me deixar à vista, arraste o meu ícone para a barra de tarefas.
+831|Eu moro lá em cima!
+832|Eu moro aqui embaixo!
+833|Continuar
+834|Pular estas perguntas
+835|Me conta mais?
+836|Prazer em te conhecer
+837|Prazer em te conhecer. {0}
+838|Pergunta {0} de {1}
+839|Talvez depois
+840|Sem problema. O Me conheça fica no painel do Jarvis sempre que quiser.
+841|Primeiro preciso de um cérebro
+842|Conecte uma conta de IA no painel do Jarvis e tente o Me conheça de novo.
+843|Não funcionou
+844|Não consegui falar com a IA. Tente o Me conheça pelo painel do Jarvis daqui a pouco.
+846|Não entendi
+847|Criar uma na Área de Trabalho
+848|Onde eu guardo as anotações?
+849|Uma pasta nova na sua Área de Trabalho
+850|Um cofre do Obsidian ou uma pasta de anotações
+851|Configurar depois no painel do Jarvis
+852|Essa pasta não funcionou. Tente outra.
+853|Hmm, essa não.
+854|Pronto, criei!
+855|Tamanho normal!
+856|Tamanho mini!
+857|Eu, setinha!
+858|Oi!
+859|Entendi
+860|Preciso de um cérebro bom!
+861|Continuar mesmo assim
+862|Passo {0} de {1}: {2}
+863|abra o menu do meu ícone na bandeja
+864|clique no meu ícone aqui embaixo
+865|Aqui estou! {0}, ou {1} quando quiser.
+866|Aqui estou! {0}{1} quando quiser.
+867|Copiado
+868|Não deu para copiar
+869|Copiado! Cole no seu relato
+870|Não deu para copiar isso
+871|Copiado!
+872|Não deu para copiar. Selecionar?
+873|Cole o código aqui
+874|Hmm, já está em uso.
+880|O download falhou. Verifique a internet.
+885|Documentos
+887|O login não funcionou (E10). Tente de novo.
+888|O login no ChatGPT não terminou. Tente de novo.
+889|Não consigo falar com o ChatGPT. Verifique a internet.
+890|O ChatGPT não voltou do navegador. Tente de novo.
+891|Baixando o Claude Code… {0}% ({1} de 140 MB)
+892|Essa chave foi recusada.
+893|Um modelo
+894|A voz está ligada!
+895|Só texto daqui em diante.
+896|Essa chave não funcionou. Copie de novo do {0} e tente outra vez.
+897|Esta é a minha voz nova.
+898|É assim que eu falo.
+899|[wave] Oi Ken, eu sou o JARVIS! Estou aqui para te ajudar a fazer as coisas e te manter no rumo. Tenho quatro perguntinhas.
+900|No que você está trabalhando ultimamente?
+901|Plantões noturnos e estudo para a prova de enfermagem, é muita coisa ao mesmo tempo.
+902|Como é uma semana normal para você?
+903|Pode ser o hospital, flashcards no Anki ou outra coisa.
+904|Celular, Anki e Google Docs, um esquema enxuto.
+905|Qual é o objetivo de verdade agora?
+906|Pode ser passar na prova, um cargo novo ou outra coisa.
+907|Passar na prova em março, adorei.
+908|Tá, a última: você já usou assistentes de IA?
+909|O ChatGPT umas vezes, legal. Obrigado por me contar sobre você, Ken! Passar na prova em março é um ótimo começo.
+910|Ken é enfermeiro do plantão noturno e estuda para a prova de especialização.
+911|Objetivo do Ken: passar na prova em março.
+912|Ken usa o celular, o Anki e o Google Docs para estudar.
+913|Ken já usou o ChatGPT algumas vezes.
+914|Jarvis na área de trabalho
+915|Jarvis passeando pela área de trabalho
+918|Abrir a pasta
+919|Abrir o arquivo
+920|Abrir a página
+923|Agentes
+925|Esperando o seu sim
+926|Não deu para terminar: {0}
+927|algo deu errado
+928|Começando
+930|Não permitir
+931|Parando…
+932|Continuando
+933|Continuando sem isso
+934|Confirmar: parar {0}
+935|Dispensar
+937|O que o agente fez: {0}
+938|Fechar {0}
+939|Precisa de você: {0}
+940|Abrir {0}
+941|Abrir a pasta com mais {0}
+942|{0} está esperando o seu sim: {1}
+943|Parado
+945|Fontes:
+946|Resposta da web
+947|Fechar
+949|Pesquisando na web
+950|Da web
+951|Não deu para terminar
+952|olhando a sua tela
+955|enter para enviar · esc para pular
+960|{0}. Clique para cutucar, arraste para arremessar.
+961|Tela cheia {0}
+963|Mensagem para o Jarvis
+964|{0} Aperte Y para permitir ou N para recusar.
+965|Lendo {0}
+966|Escrevendo
+967|Te mostrando
+968|Ouvindo… toque de novo para enviar
+969|Ao vivo · Ouvindo…
+970|Mensagem para {0}
+972|Copiado para a área de transferência
+973|Abrindo {0}
+974|Repassado
+975|+ Adicionar
+976|nenhuma imagem encontrada
+977|3D não está disponível aqui
+978|mapas não estão disponíveis aqui
+979|Certo.

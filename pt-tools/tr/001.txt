@@ -1,0 +1,228 @@
+230|Quanto ela fala
+231|Curto
+232|Tudo
+233|O VoiceStudio é lento. A resposta inteira sempre aparece em texto.
+234|Voz do Gemini
+235|Modelo de voz
+236|Sem crédito, então está na faixa gratuita da Fish
+237|Compartilhada com a página Modelo
+238|Salva em {0}
+239|Necessária para as respostas faladas
+240|Usar outra
+241|Trocar
+242|Adicionar
+243|Trocar a chave do {0}
+244|Adicionar uma chave do {0}
+245|Remover a chave do {0}
+246|Microfone
+247|Automático ({0})
+248|Automático
+249|Microfone escolhido (desconectado, usando o automático)
+250|Automático (os idiomas do meu Mac)
+251|Inglês
+252|العربية · Árabe
+253|עברית · Hebraico
+254|Español · Espanhol
+255|Français · Francês
+256|Deutsch · Alemão
+257|Italiano · Italiano
+258|Português · Português
+259|日本語 · Japonês
+260|한국어 · Coreano
+261|中文 · Chinês
+262|हिन्दी · Hindi
+263|Este idioma vai para os servidores da Apple. Adicione-o em Ditado, nos Ajustes do Sistema, para ficar só neste Mac.
+264|Falar em
+265|O idioma em que você fala comigo.
+266|Idioma em que eu falo
+267|Falar comigo
+268|Me mostrar ou esconder
+269|Me perguntar
+270|Sua lista
+271|Este painel
+272|A entrada por voz não está disponível neste computador.
+273|Precisa do controle por voz ligado
+274|Conversa
+275|Sem as mãos
+276|Fale em vez de digitar.
+277|Controle por voz
+278|Baixando o modelo de voz… {0}%
+279|O download falhou
+280|Precisa de um download de {0}
+281|Segure {0} para falar
+282|Aperte o seu atalho de falar para falar
+283|Tentar o download de novo
+284|Baixar ({0})
+285|Silenciar o Mac enquanto fala
+286|Os outros sons abaixam enquanto você fala
+287|Quando o microfone abre sem tecla.
+288|Escuta automática
+289|O microfone abre depois de cada resposta falada.
+290|O microfone abre quando eu te pergunto algo.
+291|Depois de cada resposta
+292|Não só nas perguntas, para você continuar falando.
+293|O microfone espera por você
+294|Escutar depois dos lembretes
+295|O microfone abre depois de um lembrete, para você dizer “adia 10 minutos”.
+296|Palavra de ativação
+297|Diga “Ei {0}” para falar. O microfone fica ligado.
+298|Nome da palavra de ativação
+299|Ei {0}
+300|Trocar o nome da palavra de ativação
+301|Adicione estes como atalhos personalizados nas configurações do teclado, com as teclas que quiser.
+302|Copiar
+303|Copiar o comando de {0}
+304|Este computador não permite atalhos que funcionem de qualquer lugar.
+305|Falar
+306|Segure duas teclas para falar. Toque nelas para falar sem as mãos.
+307|Teclas de falar
+308|Segure {0} para falar. Se forem as suas teclas de digitar, as duas trocam.
+309|Destacar
+310|Segure duas teclas e passe o cursor em volta de algo para me mostrar.
+311|Digitar para mim
+312|Toque duas teclas juntas para abrir uma caixa de texto perto do cursor.
+313|Teclas de digitar
+314|Toque {0} juntas, em qualquer lugar, para digitar para mim.
+315|Nenhum toque abre a caixa de texto, então as teclas ficam livres para outros apps. O botão Perguntar no Início continua abrindo.
+316|Outras teclas
+317|Aperte Trocar e depois as teclas novas. Esc cancela.
+318|Aperte as teclas novas…
+319|Parar de trocar as teclas de {0}
+320|Trocar as teclas de {0}
+321|Coisas que eu faço sozinho ao longo do dia.
+322|Resumo da manhã
+323|Na primeira vez que você fala comigo no dia, eu começo pelo que vence hoje.
+324|Incluir o Todoist
+325|Eu leio a janela do seu Todoist (abrindo se precisar). Fique conectado.
+326|Bloco de foco em andamento
+327|Distrações do foco
+328|Até {0}{1}
+329|Diga “foco por 30 minutos”. Eu fico de olho em: {0}{1}
+330|Parar o bloco de foco
+331|Editar
+332|Editar a lista de distrações
+333|Tarefas agendadas
+334|Trabalho que um agente faz para você em horários marcados. Peça para eu agendar uma.
+335|Rodar agora
+336|Rodar {0} agora
+337|Retomar
+338|Pausar
+339|Remover {0}
+340|Nenhuma tarefa agendada ainda.
+341|Conectado · {0} ferramenta(s)
+342|Precisa entrar
+343|Precisa de uma chave{0}
+344|Não está funcionando: {0}
+345|Conectando…
+346|Ainda não conectado
+347|Remover a conexão {0} e as chaves dela
+348|Nenhum app conectado ainda.
+349|Apps como Linear e Notion que eu posso usar para você.
+350|Conectar um app
+351|O que eu posso fazer e quando eu começo.
+352|Efeitos sonoros
+353|Onde eu apareço
+354|Ao lado do cursor ou no topo da tela.
+355|Ao lado do cursor
+356|Cápsula
+357|Entalhe
+358|Tudo ao lado do cursor, como sempre.
+359|Tudo no entalhe, alargando para os lados.
+360|Tudo numa cápsula que desce do entalhe.
+361|Tudo numa cápsula no topo da tela.
+362|Modo jogo
+363|Num jogo em tela cheia, eu vou para um painel na borda da tela.
+364|Permitir editar arquivos e rodar comandos
+365|Mudar arquivos e rodar comandos
+366|Pular os pedidos de permissão
+367|Seguir sem perguntar antes. Passos bloqueados continuam bloqueados.
+368|Aprender habilidades
+369|Depois de uma tarefa longa que deu certo, eu guardo o passo a passo para a próxima vez.
+370|Abrir ao iniciar o computador
+371|Sincronizar a memória
+372|Compartilhar lembretes e memória com o seu outro computador
+373|Sem sincronizar: {0}
+374|Via {0}{1}
+375|Sincronizar mesmo assim
+376|Sincronizar mesmo assim, removendo esses itens em todos os computadores
+377|Parar de sincronizar a memória
+378|Configurar
+379|Configurar a sincronização da memória
+380|Ajuda
+381|Guia de configuração
+382|Mostrar os registros
+383|Salvar diagnóstico
+384|Salvar um arquivo de diagnóstico para enviar quando algo der errado
+385|Copiar o último erro
+386|Raiz
+387|As regras dele (AGENTS.md); caminhos relativos começam aqui
+388|Evidências brutas
+389|Provas sem edição: eu leio, nunca mudo
+390|Contexto (wiki)
+391|Memória resumida, só texto
+392|Pesquisa
+393|Textos feitos a partir do contexto
+394|Projetos
+395|Cada um independente
+396|Pasta de agentes
+397|A pasta skills/ dela aparece junto das suas habilidades
+398|Encontrado
+399|Faltando
+400|Vai ser criado
+401|Área de Trabalho
+402|Segundo Cérebro
+403|Escolha a pasta do seu segundo cérebro
+404|Escolha a pasta {0}
+405|Escolha onde criar o seu segundo cérebro
+406|Escolha uma pasta e um nome
+407|Escolha uma pasta
+408|Não criado
+409|Nenhum na raiz. Eu olho de novo a cada conversa nova.
+410| · escolhido à mão
+411|Automático
+412|o nome padrão
+413|o que for achado na raiz
+414|Escolher pasta…
+415|Nome da nova pasta do segundo cérebro
+416|Uma pasta das suas anotações de onde eu trabalho: as regras, os arquivos e as habilidades dela.
+417|Em uso
+418|Não acho {0}
+419|Nenhum ainda
+420|Encontrado: {0}
+421|Limpar
+422|Parar de usar a pasta do segundo cérebro
+423|Como começar
+424|Usar uma pasta existente
+425|Criar uma nova
+426|Escolha a pasta; eu acho o resto pelo nome.
+427|Escolha onde e um nome; eu crio as pastas e os arquivos iniciais.
+428|Nova
+429|Criada com AGENTS.md e os arquivos de índice. Nada que já estiver lá é sobrescrito.
+430|Pasta mãe
+431|Onde criar
+432|Escolha a pasta onde criar o segundo cérebro
+433|Locais
+434|Fora da raiz tudo bem, desde que esteja na sua pasta pessoal.
+435|Criar
+436|Novo
+437|Melhorado
+438|Corrigido
+439|Removido
+440|Ainda não saiu
+441|Nesta atualização.
+442|Nada aqui ainda.
+443|O {0} aceso é o que há de novo nesta atualização.
+444|Tudo o que eu mudei ultimamente, do mais novo para o mais antigo.
+445|Copiar detalhes
+446|Fim
+452|Segure Control, Option ou Command também.
+453|Segure Ctrl ou Alt também.
+454|Copiei os detalhes do erro. Cole no seu relato.
+455|Não deu para copiar os detalhes do erro. Tente Salvar diagnóstico.
+456|Copiado. Cole num novo atalho personalizado.
+457|Não deu para copiar. Selecione o comando e copie.
+458|Painel do Jarvis (prévia com dados de exemplo)
+459|Pronto
+466|Usa o seu plano do Kimi Code. Crie a chave no Kimi Code Console.
+468|Pago por token em platform.moonshot.ai.
+469|Modelos locais

@@ -601,7 +601,7 @@ fn panel_hide(app: AppHandle) {
 #[tauri::command]
 async fn pick_folder(app: AppHandle, title: Option<String>, start: Option<String>) -> Option<String> {
     use tauri_plugin_dialog::DialogExt;
-    let mut d = app.dialog().file().set_title(title.unwrap_or_else(|| "Choose a folder".into()));
+    let mut d = app.dialog().file().set_title(title.unwrap_or_else(|| "Escolha uma pasta".into()));
     if let Some(s) = start.filter(|s| std::path::Path::new(s).is_dir()) {
         d = d.set_directory(s);
     }
@@ -913,7 +913,7 @@ fn open_onboarding(app: &AppHandle, mode: Option<&str>) {
     }
     let url = if chat { "onboarding/index.html?mode=chat" } else { "onboarding/index.html" };
     let mut b = WebviewWindowBuilder::new(app, ONBOARDING_LABEL, WebviewUrl::App(url.into()))
-        .title(if chat { "Get to know you" } else { "Welcome to Jarvis" })
+        .title(if chat { "Te conhecendo" } else { "Bem-vindo ao Jarvis" })
         .inner_size(780.0, 540.0)
         .resizable(false)
         .maximizable(false)
@@ -1562,8 +1562,8 @@ fn fallback_menu(app: &AppHandle, status: &str) {
     set_menu(app, &[
         json!({ "id": "status", "label": status, "enabled": false }),
         json!({ "sep": true }),
-        json!({ "id": "restart", "label": "Restart Jarvis" }),
-        json!({ "id": "quit", "label": "Quit Jarvis" }),
+        json!({ "id": "restart", "label": "Reiniciar o Jarvis" }),
+        json!({ "id": "quit", "label": "Sair do Jarvis" }),
     ]);
 }
 
@@ -1946,8 +1946,8 @@ fn main() {
                 app.set_menu(Menu::default(app.handle())?)?;
             }
 
-            let starting = MenuItem::with_id(app, "status", "Starting Jarvis…", false, None::<&str>)?;
-            let quit = MenuItem::with_id(app, "quit", "Quit Jarvis", true, None::<&str>)?;
+            let starting = MenuItem::with_id(app, "status", "Iniciando o Jarvis…", false, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Sair do Jarvis", true, None::<&str>)?;
             let menu = Menu::with_items(app, &[&starting, &quit])?;
             // Left click opens the panel; right click shows the short menu.
             let mut tray = TrayIconBuilder::with_id("jarvis")

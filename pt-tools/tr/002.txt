@@ -1,0 +1,174 @@
+477|O LM Studio não está rodando.
+479|Nenhum marcado como enxergando imagens. Adicione de novo para mudar.
+480|Salvo na memória
+481|Pesquisei na web
+484|Olhei a sua tela
+497|Pausada
+499|Não rodou: Permitir editar arquivos e rodar comandos está desligado
+504|Precisa entrar.
+512|Pequeno
+513|Cursor
+516|Animada
+518|Alegre
+520|Informativa
+521|Firme
+526|Código e comandos
+527|Uso do computador
+528|Pesquisa na web
+529|Desenho
+530|Agentes em segundo plano
+531|Explorador
+532|Pesquisa na web.
+533|Construtor
+534|Código, páginas e scripts.
+535|Redator
+536|Documentos, slides e textos.
+561|Retomar o item {0}
+562|Essa chave não foi salva (E30). Tente de novo.
+563|Não deu para procurar atualizações. Verifique a internet.
+566|Abra o VoiceStudio primeiro.
+567|O motor de voz do VoiceStudio não está pronto (CosyVoice): não instalado. Escolha ou instale um motor no VoiceStudio e aperte Verificar de novo.
+568|Bem-vindo ao Jarvis
+569|Oi, eu sou o JARVIS.
+570|Eu moro na sua tela, ajudo no seu trabalho e te mantenho no rumo. A configuração leva cerca de um minuto.
+571|Meu visual
+572|Cada um tem a própria voz. Troque em Configurações.
+573|Meu tamanho
+574|Cursor é uma setinha.
+575|Me deixa ajudar
+576|Só usado quando você me pergunta algo.
+577|Quando você pergunta sobre a sua tela, as capturas e o texto das janelas vão para a IA que você conectar. Nada vai para o desenvolvedor.
+578|Eu não sou um chatbot
+579|Eu vejo a sua tela, trabalho nos seus apps e desenho para explicar. Para isso preciso de um modelo de IA esperto.
+580|Eu vejo a sua tela
+581|Um modelo fraco lê errado e aponta no lugar errado.
+582|Eu trabalho nos seus apps
+583|Muitos passos seguidos. Modelos pequenos se perdem.
+584|Eu desenho para explicar
+585|Modelos pequenos mandam desenhos quebrados, e nada aparece.
+586|Até os modelos mais baratos dos grandes provedores funcionam bem. Os pequenos e locais quase só conversam.
+587|Me dá um cérebro
+588|Entre com uma conta de IA que você tenha. Usa o GG Coder? Você já está dentro.
+589|Cole o código do seu navegador
+590|Enviar
+591|Chave de API
+592|Pegar uma chave
+593|Usar uma chave de API
+594|As suas mensagens, e as capturas de tela quando você pergunta sobre a tela, vão para o provedor de IA que você escolher, sob a política de privacidade dele.
+595|Como eu devo responder?
+596|O texto aparece nos meus balões. Com voz, eu também falo em voz alta. Mude quando quiser no painel do Jarvis.
+597|Falado por
+598|Voz
+599|Chave de API da Fish Audio
+600|Pegar uma chave grátis (link de afiliado)
+601|As respostas faladas são cobradas na sua própria conta da Fish Audio.
+602|Diga “Ei Jarvis” para falar. O microfone fica ligado.
+603|Olha o que eu sei fazer
+604|Me veja desenhar na sua área de trabalho.
+605|Me experimente
+606|Os seus atalhos
+607|Funcionam de qualquer lugar. Troque se quiser.
+608|Segure para falar. Toque para eu escutar sem as mãos.
+609|Segure e circule algo para marcar.
+610|Toque e digite.
+611|Me traz de volta quando quiser.
+612|Arraste um retângulo e pergunte.
+613|Escolha as suas teclas
+614|A sua área de trabalho não deixa os apps pegarem teclas, então adicione cada uma como atalho personalizado nas configurações do teclado (GNOME: Configurações › Teclado; KDE: Configurações do Sistema › Atalhos).
+615|Te conhecendo
+616|Pensando
+617|A sua resposta
+618|Ou segure
+619|O que eu vou lembrar
+620|O seu segundo cérebro
+621|Uma pasta para as suas anotações e a memória. Eu sigo as regras dela e trabalho com os arquivos dela.
+622|Pasta
+623|Nenhuma escolhida ainda
+624|Escolher pasta
+625|Ela fica neste computador. Troque quando quiser na página Segundo cérebro do painel do Jarvis.
+626|Me ache aqui em cima
+627|Eu moro na sua barra de menus. Clique
+628|no ícone do Jarvis
+629|para conversas, configurações, contas e este guia.
+630|Não me vê? Clique na
+631|setinha ao lado do relógio. Para me deixar à vista, arraste o meu ícone para a barra de tarefas.
+632|Sempre mostrar o meu ícone
+633|Voltar
+634|Pular por enquanto
+635|Vamos lá
+636|Progresso da configuração
+637|Qual versão do Jarvis
+638|Cole a chave de API
+639|Cole a sua chave
+640|Atalho de falar
+641|Trocar o atalho de mostrar ou esconder
+642|Trocar o atalho de perguntar sobre uma área
+643|Digite a sua resposta…
+644|Guia
+645|Entendi!
+646|Boa!
+647|Perfeito.
+648|Isso!
+649|este PC
+654|Nenhum microfone encontrado ainda. Conecte um.
+655|Para você falar comigo.
+656|A minha voz
+657|Baixando {0}. Pode continuar.
+658|A fala fica no {0}.
+659|Download único, {0}. A fala fica neste PC.
+661|Reconhecimento de fala
+662|Transforma a sua voz em texto.
+663|Gravação de tela
+664|Ainda não consigo ver. Me reabra.
+665|Tirando uma captura de teste.
+666|Para eu ver a sua tela.
+667|Controlar apps
+668|Preencher formulários e clicar para você.
+670|Os seus arquivos
+671|Área de Trabalho, Documentos, Downloads.
+672|Baixando! Pode continuar
+673|Clique em OK quando ele perguntar!
+674|Me arraste para a lista!
+675|Clique em Permitir quando ele perguntar!
+676|Me ligue e depois Reabra
+677|Um download para eu te ouvir. A sua voz nunca sai do {0}.
+678|Nada para permitir aqui. Só uma escolha abaixo.
+679|Tentar de novo
+680|Baixar
+682|Reabrir
+683|Já volto!
+685|Tentar de novo
+686|Permitido
+687|Já permitido
+688|Esperando por você…
+689|Configurações
+690|Ligar o Jarvis
+691|Abrir as Configurações
+692|Liga o Jarvis!
+693|Ligue os apps da área de trabalho!
+694|Permitir
+695|Me deixa editar arquivos e rodar comandos
+696|Vou tomar cuidado!
+697|Editar arquivos e rodar comandos
+698|Desligado: eu posso olhar, nunca mudar.
+699|Abrir o Jarvis ao iniciar
+700|Te vejo toda manhã!
+701|Começar junto com o computador.
+702|Me ligou? Aperte Reabrir
+703|Já resolvido!
+704|Desbloquear o microfone
+705|Pega a minha voz!
+706|Só uma para permitir
+707|Toque em Permitir em cada uma
+708|Download da voz
+709|Digite ou fale, com qualquer IA que você tenha
+710|Fale em voz alta em tempo real, usa o Gemini
+711|O modo Ao vivo fala pelo Gemini. A sua chave do Gemini está conectada, tudo certo.
+712|O modo Ao vivo fala pelo Gemini. Cole uma chave de API do Gemini, é grátis.
+713|Escolha de onde é a sua chave e cole.
+714|Entrar com a conta
+715|{0}: {1}. Clique para cancelar.
+716|, verificando a chave
+717|{0} está conectado. Cole uma chave nova para substituir
+718|Cole a sua chave de API do {0}
+719|Pegar uma chave grátis

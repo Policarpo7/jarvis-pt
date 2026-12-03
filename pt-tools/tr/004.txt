@@ -1,0 +1,132 @@
+980|Quase: é {0}.
+981|Próxima
+982|Ver a pontuação
+983|Experimentar
+984|Limpar tudo · {0}
+985|Hoje
+986|Nada para hoje
+987|Nada na sua lista ainda
+988|Depois
+1028|Respondendo
+1029|Trabalhando
+1030|Algo deu errado.
+1031|Não deu para terminar
+1032|Precisa do seu OK
+1033|S ou N
+1037|Olhando {0}
+1038|Olhei {0}
+1039|Olhando a sua tela
+1040|Conferindo as suas janelas
+1041|Conferi as suas janelas
+1042|Li {0}
+1043|Lendo uma janela
+1044|Li uma janela
+1045|Trabalhando no {0}
+1046|Trabalhei no {0}
+1047|Trabalhando num app
+1048|Trabalhei num app
+1049|Desenhando na sua tela
+1050|Desenhei na sua tela
+1051|Mudando o desenho
+1052|Mudei o desenho
+1053|Olhando uma imagem em {0}
+1054|Olhei uma imagem em {0}
+1055|Olhando uma imagem
+1056|Olhei uma imagem
+1057|Procurando em {0}
+1058|Procurei em {0}
+1059|Buscando nos seus arquivos
+1060|Busquei nos seus arquivos
+1061|Salvando {0}
+1062|Salvei {0}
+1063|Rodando um comando
+1064|Rodei um comando
+1065|Criando um lembrete
+1066|Criei um lembrete
+1067|Atualizando um lembrete
+1068|Atualizei um lembrete
+1069|Esquecendo
+1070|Esqueci
+1071|Começando um bloco de foco
+1072|Comecei um bloco de foco
+1073|Terminando o bloco de foco
+1074|Terminei o bloco de foco
+1075|Adiando um lembrete
+1076|Adiei um lembrete
+1077|Seguindo {0}
+1078|Segui {0}
+1079|Aprendendo {0}
+1080|Aprendi: {0}
+1081|Esquecendo uma habilidade
+1082|Esqueci uma habilidade
+1083|Conectando {0}
+1084|Conectei {0}
+1085|Conferindo as conexões
+1086|Conferi as conexões
+1087|Removendo {0}
+1088|Removi {0}
+1089|Conferindo {0}
+1090|Conferi {0}
+1091|Usando {0}
+1092|Usei {0}
+1093|Agendando {0}
+1094|Agendei {0}
+1095|Começando uma tarefa
+1096|Comecei uma tarefa
+1097|Atualizando uma tarefa
+1098|Atualizei uma tarefa
+1099|Abri {0}
+1100|Repassado: {0}
+1101|Aprendido
+1102|Não deu para terminar: {0}{1}
+1103|Agente
+1155|O Jarvis foi fechado
+1163|Usou todos os {0} turnos
+1164|Travou ({0})
+1165|Parado por você
+1166|Demorou mais de 30 minutos
+1167|Congelou (sem sinal de vida por um minuto)
+1168|Empacou (nada aconteceu por 3 minutos)
+1179|Parando {0}.
+1184|E isso aqui?
+1185|O que é isso? Explique de um jeito simples.
+1188|Agora o Jarvis guarda os dados em {0}\n(as configurações ficam em {1}).\n\nEsta pasta e {2} são a cópia de antes da mudança,\nguardada caso você volte para uma versão antiga. Pode apagar.\n
+1191|Diagnóstico do Jarvis\nFeito {0} pelo Jarvis {1}.\n
+1192|Envie este arquivo ao desenvolvedor do Jarvis: anexe numa issue do GitHub (github.com/EricTechPro/jarvis/issues) ou envie direto.\n
+1193|Chaves, tokens, e-mails, a sua pasta pessoal e o seu nome de usuário foram removidos. Dê uma olhada antes de enviar, se quiser.\n
+1194|Registro de atividade {0}
+1195|Login cancelado.
+1196|O seu plano do ChatGPT não pode ser usado aqui. Use uma chave de API.
+1197|O login no {0} não terminou. Tente de novo.
+1198|A configuração do {0} não terminou. Tente de novo.
+1199|O {0} não voltou do navegador. Tente de novo.
+1200|Essa era outra conta do ChatGPT. Tente de novo.
+1201|A resposta do {0} veio estranha. Tente de novo.
+1202|Sem espaço em disco para entrar. Libere um pouco.
+1203|Não consigo falar com o {0}. Verifique a internet.
+1204|Algo deu errado (E20). Me pergunte de novo.
+1205|O Claude Code está atualizando. Me pergunte de novo daqui a um minuto.
+1206|O meu login no {0} parou de funcionar. Entre de novo.
+1207|Esta conta está sem crédito. Recarregue ou troque de modelo.
+1208|Cheguei no limite de uso deste modelo. Escolha outro modelo.
+1209|Esta conversa ficou longa demais. Comece uma nova.
+1210|Esse modelo não está disponível. Escolha outro.
+1211|O modelo não carregou. Veja o app dele ou escolha um menor.
+1212|O {0} está com problemas agora. Tente de novo daqui a pouco.
+1213|O filtro do {0} barrou essa resposta. Pergunte de outro jeito.
+1214|Instale o secret-tool (libsecret) e tente de novo.
+1215|O {0} não salvou a chave. Tente de novo.
+1216|A chave não foi salva com segurança. Tente de novo.
+1217|Essa chave não funcionou. Copie de novo e tente outra vez.
+1218|Sem espaço em disco para salvar a chave. Libere um pouco.
+1219|A chave não foi salva no disco. Tente de novo.
+1220|Não dá para verificar a chave. Verifique a internet.
+1221|A atualização não funcionou (E40). Tente mais tarde.
+1222|A atualização não passou na verificação de segurança. Tente mais tarde.
+1223|Sem espaço em disco para a atualização. Libere um pouco.
+1224|Não consegui substituir o app. Reinstale pelo GitHub.
+1225|A atualização não baixou. Verifique a internet.
+1226|Não consegui ouvir isso (E50). Tente de novo.
+1227|O meu modelo de voz não carregou. Reinicie o Jarvis.
+1228|O reconhecimento de fala precisa da internet. Tente de novo.
+1229|Essa captura de tela não funcionou (E60). Tente de novo.

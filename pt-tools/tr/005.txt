@@ -1,0 +1,153 @@
+1230|Preciso da permissão de Gravação de Tela para isso.
+1231|A captura de tela demorou demais. Tente de novo.
+1232|O arquivo de diagnóstico não foi salvo (E70). Tente de novo.
+1233|Sem espaço em disco para o arquivo de diagnóstico.
+1234|Não consegui gravar o arquivo de diagnóstico aí.
+1235|a IA
+1236|Erro
+1237|Erro do Jarvis {0} ({1})
+1238|Versão: {0}
+1239|Hora: {0}
+1240|Mostrado: {0}
+1254|chegou no limite de uso
+1255|o login ou a chave não está funcionando
+1256|esse modelo não está disponível na conta
+1257|A chamada Ao vivo foi encerrada (código {0})
+1258|A chamada Ao vivo ficou caindo
+1259|Sem chave do Gemini: adicione uma no cartão de chaves
+1260|O modo Ao vivo precisa de uma chave do Gemini. Adicione uma na página Fala, em Configurações, ou mude para o Clássico.
+1261|O Gemini Live está sem cota por enquanto. Mudar para o Clássico para continuar conversando?
+1262|Não consegui falar com o Gemini Live. Verifique a internet ou mude para o Clássico.
+1263|A chamada Ao vivo caiu. Mudar para o Clássico para continuar conversando?
+1264|Não consigo usar o microfone na chamada Ao vivo. Mudar para o Clássico?
+1265|O macOS não está me deixando usar o microfone na chamada Ao vivo. Ligue o Jarvis nos ajustes de Privacidade que acabei de abrir, ou mude para o Clássico.
+1266|Mudar para o Clássico
+1267|Ao vivo · Ouvindo… {0}
+1268|Agora não
+1269|Ao vivo · Conectando…
+1270|Dê um nome ao servidor.
+1271|Esse endereço não parece certo. Ele deve começar com http:// ou https://, como http://127.0.0.1:8080/v1
+1272|Você pode adicionar até {0} servidores. Remova um primeiro.
+1273|Esse servidor já está na lista.
+1274|Nenhum enxerga imagens. Tente: ollama pull qwen3-vl:8b
+1275|Nenhum enxerga imagens. Pegue o Qwen3-VL 8B no LM Studio.
+1276|Nenhum modelo disponível.
+1277|Nenhum modelo do Ollama enxerga imagens. Pegue um com: ollama pull qwen3-vl:8b
+1278|Nenhum modelo do LM Studio enxerga imagens. Baixe um modelo de visão no LM Studio (o Qwen3-VL 8B é um bom começo).
+1279|O LM Studio ainda não tem modelos. Baixe um modelo de visão no LM Studio (o Qwen3-VL 8B é um bom começo).
+1280|O {0} não disse que os modelos dele enxergam imagens. Se enxergarem, remova e adicione de novo com \"Os modelos dele enxergam imagens\" ligado.
+1281|O {0} não está servindo nenhum modelo.
+1282|O {0} recusou a chave. Remova e adicione de novo com a chave certa.
+1283|O Ollama dá a este modelo só {0}k tokens de memória, pouco demais para eu trabalhar bem. Nas configurações do Ollama, coloque o Context length em {1} ou mais (ou inicie com OLLAMA_CONTEXT_LENGTH={2}) e escolha o modelo de novo.
+1284|O LM Studio dá a este modelo só {0}k tokens de memória (ou ainda não carregou), pouco demais para eu trabalhar bem. No LM Studio, carregue com o Context Length em {1} ou mais e escolha o modelo de novo.
+1285|O {0} diz que este modelo tem só {1}k tokens de memória (ou não informou), pouco demais para eu trabalhar bem. Inicie com um contexto de {2} ou mais e escolha o modelo de novo.
+1286|precisa entrar (aba Conexões da página Habilidades)
+1287|ainda não conectado
+1288|Cole o {0} de {1} (guardado no seu {2}, nunca na conversa)
+1294|Conectar {0}? {1}
+1295|Autorização
+1299|Remover a conexão {0} e as chaves dela?
+1300|Removi {0}.
+1308|Dê o caminho completo da pasta, como ~/Documentos/Notas.
+1309|Isso é um arquivo, não uma pasta.
+1310|Não acho essa pasta neste computador.
+1311|Escolha a própria pasta do segundo cérebro, não a sua pasta pessoal inteira.
+1312|A pasta do segundo cérebro precisa estar dentro da sua pasta pessoal.
+1318|Escolha uma pasta dentro dela, não a sua pasta pessoal inteira.
+1319|Precisa estar dentro da sua pasta pessoal.
+1320|Fora da pasta raiz. Tudo bem, desde que esteja na sua pasta pessoal.
+1321|evidências brutas: anotações, transcrições, exportações, do jeito que vieram. Nunca editadas.
+1322|contexto: a wiki, a memória resumida (só texto). Memória, não prova.
+1323|pesquisa: textos feitos a partir do contexto.
+1324|projetos: cada um independente, com as próprias regras.
+1325|arquivos de agentes; skills/ guarda as habilidades (passo a passo).
+1334|Escolha onde criar e dê um nome.
+1335|Não consegui criar: {0}
+1365|{0}ChaveSalva
+1366|{0} As respostas ficam em texto até lá; não vou mudar sozinho para uma voz paga.
+1368|{0} e Option+Shift já estão usados pelas suas outras teclas, então o destaque está desligado.
+1369|{0} são as suas teclas de {1}, então o destaque usa {2}.
+1370|Segure {0} e circule uma parte da tela.
+1371|Escolha duas teclas modificadoras diferentes.
+1372|Escolha um dos pares mostrados.
+1373|Essas são as suas teclas de falar. Escolha outro par.
+1374|Use pelo menos uma entre Control, Option ou Command, mais uma tecla.
+1375|Esse atalho já é usado para outra coisa aqui.
+1376|Aperte o seu atalho de falar
+1377|{0} enquanto fala
+1378|Aperte o seu atalho de falar, fale e aperte de novo (ou só faça uma pausa)
+1384| Abra o app (baixe em ollama.com) e tente de novo.
+1385| Abra o app (baixe em lmstudio.ai), ligue o servidor dele (Developer → Start Server) e tente de novo.
+1386|{0} está conectado: {1} modelo(s) que enxergam a sua tela.
+1387|{0} está conectado, mas ainda não consigo usar nenhum modelo dele. {1}
+1388| Inicie e tente de novo.
+1389|{0} recusou essa chave. Confira e tente de novo.
+1390|Não consegui falar com {0}. Confira o endereço e se o servidor está rodando, e tente de novo.
+1391|Não consegui remover {0}. Tente de novo daqui a pouco.
+1392|Procurando o Codex CLI…
+1393|Feito hoje:\n{0}
+1396|cofre de chaves do Windows
+1397|{0} FEITAS · {1} PULADAS
+1398|TUDO FEITO
+1399|{0} DE {1} FEITAS
+1400|O SEU PEDIDO
+1434|Adicionar em “{0}”
+1435|Um item novo
+1436|Editar o item em “{0}”
+1437|O item
+1438|{0} Abra a página Modelo em {1}.
+1440|Entre num provedor de IA primeiro: abri a página Modelo para você. Depois me pergunte de novo!
+1441|O servidor desse modelo não está mais na página Modelo em {0}. Escolha outro modelo lá.
+1442|O {0} não tem mais o {1}. Escolha outro modelo na página Modelo em {2}.
+1443|{0} {1} e me pergunte de novo!
+1444|Inicie
+1445|Abra
+1446|toque {0} ou Esc para desligar
+1449|Tá, parando.
+1450|O {0} ficou dois minutos sem responder, então desisti desse. Me pergunta de novo?
+1451|A IA
+1452|{0} Digite s para permitir.
+1453|Abrindo {0} no seu navegador. Entre lá!
+1454|Cole aqui o código do navegador.
+1455|Entrei no {0}. Vamos lá!
+1456|Entendi. {0} está conectado.
+1457|A voz está ligada. É assim que eu falo.
+1458|O VoiceStudio está pronto. Ligue Voz e texto para ouvir.
+1459|Não consegui remover a chave{0}. Tente de novo daqui a pouco.
+1460| do seu Keychain
+1461| do seu chaveiro
+1462|Chave do {0} removida.{1}
+1463| Vou usar a chave do Gemini da página Modelo.
+1464| As respostas ficam só em texto.
+1465|Cole a sua chave do {0} primeiro.
+1466|Isso não parece uma chave do {0}. Copie de novo do {1}.
+1467|Não consegui falar com o {0}. Verifique a conexão e tente de novo.
+1468|O {0} aceitou a chave mas não fala com ela: {1}.
+1469|Chave do {0} salva, mas ainda não fala: {1}. As respostas ficam em texto até lá.
+1470|Chave do {0} salva. A voz está ligada.
+1471|A voz está ligada, no modelo gratuito da Fish Audio, já que a conta está sem crédito.
+1472|O macOS quer o seu OK primeiro: Ajustes do Sistema → Geral → Itens de Início, e ligue o Jarvis.
+1473|As atualizações estão desligadas nesta versão.
+1474|Você está atualizado ({0}).
+1475|Saiu o Jarvis {0}. Escolha Baixar o Jarvis {1} no menu do meu ícone {2} para ir à página de download.
+1476|O Jarvis {0} está pronto. {1} e escolha Instalar e reiniciar. Já volto.
+1477|Abra o menu do meu ícone {0}
+1478|Clique no meu ícone {0}
+1479|Abri a página de download do Jarvis {0}. Instale do mesmo jeito que me instalou.
+1480|Baixando o Jarvis {0}…
+1481|{0} instalado. Reiniciando!
+1482|{0} Você sempre pode baixar em github.com/{1}/releases.
+1484|Bloco de foco começou: {0} minutos, até {1}. Eu aviso se você se distrair com: {2}{3}.
+1485| e mais
+1486|Nenhum bloco de foco em andamento.
+1487|Bloco de foco terminado. Mandou bem.
+1488|Bloco de foco terminado depois de {0} minutos, com {1} distração(ões).
+1491|a pasta de sincronização não está lá agora
+1492|a memória aqui é de um Jarvis mais novo: atualize o Jarvis neste computador
+1493|sem frase-senha neste computador: configure a sincronização de novo
+1494|pausado, porque removeria {0} de {1} lembretes e lembranças em todos os computadores
+1495|{0} outro(s) computador(es) usa(m) uma frase-senha diferente
+1496|o app não respondeu em 15 s
+1497|Montando um arquivo de diagnóstico…
+1498|{0} de {1} GB livres
+1499|Sistema

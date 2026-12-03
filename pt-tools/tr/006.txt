@@ -1,0 +1,190 @@
+1500|Telas, bandeja, painel, ajudantes e permissões (do app)
+1501|Dispositivos de áudio (do sistema)
+1502|Configurações (segredos e nomes removidos)
+1503|Registro do agente (sidekick.log)
+1504|Registro do ajudante de voz (sidekick-voice.log)
+1505|Registro do guia de configuração (sidekick-guide.log)
+1506|a sua pasta pessoal
+1507|Salvei {0} em {1}.
+1508|{0} está trabalhando…
+1509|Entrando no {0}…
+1510|Não conectado
+1511|Abrir o painel…
+1512|Perguntar ao {0}…
+1513|Perguntar sobre uma área…
+1514|Salvar diagnóstico…
+1515|Baixar o Jarvis {0}…
+1516|Instalando {0}…
+1517|Instalar a atualização {0} e reiniciar
+1518|Escolha a pasta raiz primeiro.
+1519|Raiz: {0}
+1520|Salvo. Eu trabalho a partir de {0} desde a próxima mensagem.{1}
+1521| Encontrado: {0}.
+1522|Criei {0}: {1} novo(s){2}. Trabalho a partir dele daqui em diante.
+1523|, {0} mantido(s) como estava(m)
+1524|Entrando no {0}
+1525| · repete {0}
+1526|A minha voz está pronta. {0} para falar comigo.
+1527|Sem espaço em disco (precisa de {0}).
+1528|O download veio corrompido. Tente de novo.
+1529|Não consegui baixar a minha voz. {0}
+1530|Ainda baixando a minha voz: {0}% feito.
+1531|Baixando a minha voz ({0}, só desta vez). Eu aviso quando estiver pronta.
+1532|O Windows está bloqueando o microfone. Nas configurações de Privacidade que acabei de abrir, ligue o acesso ao microfone e \"Permitir que aplicativos da área de trabalho acessem o microfone\".
+1533|Preciso de acesso ao {0} para te ouvir. Ligue o Jarvis nas configurações de Privacidade que acabei de abrir.
+1534|Privacidade
+1535|Te ouvi mas não entendi as palavras. Tenta de novo um pouco mais perto do microfone?
+1536|Não ouvi nada. {0}.
+1537|A voz está desligada. Ligue na página Escuta em {0}.
+1538|O Jarvis não respondeu a tempo.
+1539|Me pergunte qualquer coisa…
+1540|Começo novo. O que vamos fazer?
+1541|Esqueci {0} coisa(s).
+1542|Digite ESQUECER para apagar tudo o que eu lembro
+1543|Pronto. Esqueci {0} coisa(s) sobre você.
+1544|Feito: {0}. Até {1}!
+1545|Feito: {0}. É disso que eu estou falando!
+1546|As tarefas pesadas vão usar {0}.
+1547|Mudei para {0}.{1}
+1548| Parece um modelo pequeno, então o Modo leve pode combinar mais: ligue na página Modelo.
+1549|Um modelo pequeno assim funciona melhor com o Modo leve ligado (logo abaixo).
+1550|Comecei “{0}”.
+1551|Não consegui começar: {0}
+1552|Removi “{0}”.
+1553|“{0}” é da pasta do seu segundo cérebro; mude lá.
+1554|Removi a habilidade “{0}”.
+1555|Abrindo o login do {0} no seu navegador.
+1556|Conectar o meu
+1557|O que te distrai? Sites ou apps, separados por vírgula (vazio para a minha lista de sempre).
+1558|Entendi: {0} coisa(s) de que vou te manter longe.
+1559|De volta à minha lista de sempre.
+1560|Sincronizar a memória com o seu outro computador: o caminho de uma pasta que os dois computadores sincronizam (iCloud Drive, OneDrive, Dropbox, Google Drive){0}
+1561|. Encontrado: {0}
+1562|Caminho da pasta
+1563|Preciso de um caminho de pasta para isso.
+1564|Uma frase-senha para esta pasta de sincronização (pelo menos {0} caracteres). Use a mesma no seu outro computador: tudo na pasta é criptografado com ela.
+1565|Frase-senha da sincronização
+1566|Não consegui gravar nessa pasta ({0}).
+1567|Não consegui salvar a chave de sincronização{0}, então não vou sincronizar. Tente de novo daqui a pouco.
+1568| no seu Keychain
+1569| no seu chaveiro
+1570|Não consegui sincronizar aí: {0}
+1571|Parei de sincronizar. Tudo fica neste computador, e a cópia da pasta fica como estava.
+1572|Modo leve ligado. Vou ficar na conversa, na sua lista, em abrir coisas e na pesquisa na web.
+1573|Modo leve desligado. Está tudo de volta.
+1574|Editar arquivos e rodar comandos está ligado. Prometo tomar cuidado.
+1575|Editar arquivos e rodar comandos está desligado. Mãos quietas!
+1576|Vou seguir sem pedir permissão antes. Desligue quando quiser na página Geral.
+1577|Vou voltar a perguntar antes dos passos arriscados.
+1578|Palavra de ativação: o que vem depois de \"Ei\"? (agora {0}; deixe vazio para Jarvis)
+1579|Entendi. Diga \"Ei {0}\" e eu estou ouvindo.
+1580|Salvo. Ligue a palavra de ativação e diga \"Ei {0}\".
+1581|A voz está ligada. {0} para falar comigo.
+1582|A voz está desligada. Você ainda pode me perguntar pelo meu ícone {0}.
+1583|Escolha uma pasta primeiro.
+1584|Outro app já usa esse atalho. Tente outro.
+1585|Essa chave do {0} não funcionou.
+1586|{0} Faça isso na página Modelo em {1}.
+1587|Salvei em {0} como “{1}”{2}.
+1588|, e copiei
+1589|Não consegui salvar esse cartão como imagem.
+1593|Lembrete: {0}
+1594|a última execução ainda estava rodando, então esta foi pulada
+1595|Não rodou: {0}
+1596|Rodando agora
+1597|Última: {0}
+1598|A última execução falhou{0}
+1599|Rodou por último {0}
+1600|Sem próxima execução
+1601|amanhã no mesmo horário
+1602|amanhã no mesmo horário
+1603|Um segundo.
+1604|Já vou.
+1605|Espera aí.
+1606|Peraí.
+1607|Entendi.
+1608|Tá bom.
+1609|Claro.
+1610|Beleza.
+1611|Saquei.
+1612|Conferindo.
+1613|Vamos ver.
+1614|Com certeza.
+1615|Saindo já.
+1616|Um seg.
+1617|Um momento.
+1618|Aguenta aí.
+1619|Hmm, tá.
+1620|Deixa comigo.
+1621|Certo, um seg.
+1622|Claro, um seg.
+1623|Tá, um seg.
+1624|Positivo.
+1625|Uhum.
+1626|Uhum, um seg.
+1627|Dois segundos.
+1628|Segura aí.
+1629|Aham.
+1630|Pode deixar.
+1631|Certinho.
+1632|Momento.
+1633|Tá, conferindo.
+1634|Claro, conferindo.
+1635|Fechou.
+1637|A minha chave do {0} não está funcionando, então as respostas ficam em texto por enquanto.
+1638|A minha voz não está funcionando agora: {0}. As respostas ficam em texto por enquanto.
+1639|A minha voz não está funcionando agora, então as respostas ficam em texto por enquanto.
+1640|Oi.
+1643|A frase-senha precisa de pelo menos {0} caracteres.
+1644|A pasta de sincronização foi configurada por um Jarvis mais novo, ou o sync.json dela está danificado.
+1645|Essa não é a frase-senha com que esta pasta foi configurada. Use a mesma do seu outro computador.
+1647|Escolha a própria pasta sincronizada (como iCloud Drive ou OneDrive), não a sua pasta pessoal inteira.
+1648|Sem espaço livre em disco: o modelo de voz precisa de {0}.
+1649|Download interrompido.
+1652|O download terminou antes da hora
+1653|{0} não bateu com o checksum
+1654|Não consegui baixar o modelo de voz ({0}).
+1655|O VoiceStudio ainda está abrindo. Espere um pouco e aperte Verificar de novo.
+1656|Outra coisa está respondendo na porta do VoiceStudio, não o VoiceStudio.
+1657|O motor de voz do VoiceStudio não está pronto
+1658|Essa voz do VoiceStudio não existe mais. Escolha outra na página Fala.
+1659|O VoiceStudio deu um problema
+1660|O VoiceStudio demorou demais para responder.
+1661|O VoiceStudio fechou a conexão.
+1663|{0}: não disse qual motor usa.
+1664|{0}{1}{2}. Escolha ou instale um motor no VoiceStudio e aperte Verificar de novo.
+1665|Só uma palavra, por favor, como Sexta.
+1666|Só letras, por favor.
+1667|Pelo menos 4 letras, para não ser ouvido por engano.
+1668|Ficou meio longo. No máximo 20 letras.
+1669|\"{0}\" aparece em conversa do dia a dia (ou acorda outro assistente), então eu acordaria por engano. Escolha um nome.
+1670|Slides da palestra no repositório
+1671|A apresentação Gemini Live Agents da DevFest, em PDF e HTML, está na pasta slides do repositório.
+1672|Verificações do Linux mais estáveis
+1673|A verificação da versão Linux espera mais o Jarvis aparecer em máquinas lentas.
+1674|Chega de \"enviado\" que não foi
+1675|Quando não consigo confirmar que o texto foi digitado, eu olho a tela antes de dizer que a resposta foi enviada.
+1676|Diagramas são desenhados
+1677|Pedir para eu desenhar um diagrama agora desenha, em vez de começar uma habilidade antes.
+1678|O esforço avisa quando é lento
+1679|Escolher esforço Máximo ou Ultra agora avisa que a resposta pode levar um minuto.
+1680|Caixas de resposta achadas pelo nome
+1681|Um campo mostrado como \"Add a reply…\" agora bate quando me pedem \"Add a reply...\".
+1682|Respostas digitadas no Google Docs
+1683|Ao preencher um Google Doc, as suas respostas agora vão na linha abaixo de cada pergunta.
+1684|Menos tentativas desperdiçadas nos apps
+1685|Uma captura de tela velha não gasta mais as minhas tentativas, e o Escape sempre funciona quando eu empaco.
+1686|Digitando no Google Docs
+1687|Quando me pedem para preencher um Google Doc, eu acho as perguntas e digito as suas respostas no lugar certo.
+1688|As chamadas Ao vivo lembram de você
+1689|Quando uma chamada Ao vivo termina, eu guardo o que você me contou sobre você, como depois de uma conversa digitada.
+1690|As suas anotações primeiro
+1691|Quando perguntam sobre você ou os seus canais, eu olho o seu segundo cérebro antes de dizer que não sei.
+1692|O destaque tem a própria tecla
+1693|Segure ⌃⌘ e circule uma parte da tela. Eu escuto enquanto você faz isso.
+1694|Circule e depois fale
+1695|Solte sem dizer nada e eu continuo esperando a sua pergunta.
+1696|⌃⌥ só fala
+1697|⌃⌥ é só para falar e para chamadas. Não desenha mais.
+1698|Atalhos ⌃⌘ deixados em paz
+1699|⌃⌘Q, ⌃⌘F, ⌃⌘Espaço e cliques com ⌃⌘ não abrem mais uma chamada nem pausam a sua música.

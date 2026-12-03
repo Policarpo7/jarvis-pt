@@ -1,0 +1,217 @@
+1|Sair
+2|Confirmar
+3|Início
+4|Memória
+5|Habilidades
+6|Modelo
+7|Aparência
+8|Fala
+9|Escuta
+10|Atalhos
+11|Geral
+12|Segundo cérebro
+13|Novidades
+14|Sair do Jarvis
+15|Painel
+17|Confirmar: {0}
+20|Mais emoção. Mais lenta e custa mais.
+21|Ritmo natural. Menos emoção, custa menos.
+22|A mais expressiva: sussurra, ri e se empolga de verdade. Fala mais devagar, com pausas entre as frases.
+23|Um ritmo natural e mais rápido. Os sentimentos aparecem só de leve.
+25|US${0} por milhão de caracteres: cerca de {1} a cada 100 respostas{2}. Cobrado na sua conta da Fish Audio.
+26|Rápida. Custa menos.
+27|Qualidade de estúdio. Custa mais.
+28|A rápida e mais barata: boa para as respostas do dia a dia.
+29|A melhor qualidade de voz do Google, com mais sentimento.
+30|Cerca de US${0} a cada 100 respostas, cobrado na sua conta do Google AI Studio (tem uma faixa gratuita).
+31|seu Keychain
+32|Windows, criptografado para a sua conta
+33| · Entre na página Modelo
+34|Pronto
+35|O Jarvis {0} está instalado. Reiniciando
+36|Atualizando…
+37|Instalando o Jarvis {0}
+38|Baixar {0}
+39|Abrir a página de download do Jarvis {0}
+40|Atualizar para {0}
+41|Instalar o Jarvis {0} e reiniciar
+42|Verificando…
+43|Procurando atualizações
+44|Atualizações desligadas
+45|As atualizações estão desligadas nesta versão
+46|Atualizado
+47|O Jarvis {0} está atualizado
+48|Verificar de novo
+49|Não deu para procurar atualizações. Verificar de novo
+50|Procurar atualizações
+52|Não deu para procurar atualizações.
+53|Confirmar: sair do Jarvis
+54|Às suas ordens.
+55|Ah, que bom. Uma nova cobaia.
+56|Sem compromisso. Vamos começar?
+57|Oi, prazer em te conhecer!
+58|Beleza, vamos nessa.
+59|Vamos ao trabalho?
+60|Oi!
+61|O Jarvis {0} chegou!
+62|Ações
+63|Perguntar
+64|Pergunte ao {0} ou toque em {1} em qualquer lugar
+65|Perguntar ao {0}
+66|Ou toque em {0} em qualquer lugar
+67|Mostrar a lista
+68|Perguntar sobre uma área
+69|Parar
+70|Nova conversa
+71|Começar uma conversa nova
+72|Mostrar o {0}
+73|Recentes
+74|Hoje: {0} pedido(s) · {2} tokens
+75|Nada ainda…
+76|Página anterior
+77|Próxima página
+78|O que eu lembro
+79|Compromissos
+80|Me conheça
+81|Habilidades aprendidas
+82|Conexões
+83|Rotinas
+84|Ver
+85|Ver a habilidade {0}
+86|Remover
+87|Remover a habilidade {0}
+88|Nenhuma ainda. Diga “lembra como fazer isso” depois que eu fizer algo.
+89|Esquecer
+90|Esquecer: {0}
+91|Nada encontrado para \"{0}\".
+92|Buscar em {0} lembranças
+93|Buscar no que eu lembro
+95|Esquecer tudo
+96|Esquecer as {0}
+97|Esquecer todas as {0} coisas que eu lembro
+98|Atrasado · {0}
+99|Feito: {0}
+100|Descartar
+101|Descartar: {0}
+102|Chave de API do {0}
+104|Salvar
+105|Tipo de chave do {0}
+106|Entrar
+107|Entrar no {0}
+108|Conectar
+109|Conectar {0}
+110|Cancelar
+111|Adicionar chave
+112|Adicionar chave de API do {0}
+113|Trocar chave
+114|{0} chave de API do {1}
+115|Trocar a
+116|Adicionar uma
+117|Meu tamanho normal.
+118|Metade do meu tamanho, para ocupar menos a sua tela.
+119|Viro uma setinha, como o seu cursor.
+121|Desligado
+122|Baixo
+123|Médio
+124|Alto
+125|Extra
+126|Máximo
+127|Ultra
+128|Mais alto é mais inteligente, porém mais lento.
+129|Bem mais lento: a resposta pode levar um minuto.
+131|Este modelo não pensa.
+132|Esforço para {0}
+133|Esforço
+134|Escolha um modelo
+135|Conectado
+136|Conectado
+137|Sair da conta
+138|Remover {0} do Jarvis
+139|Entrando…
+140|Contas
+141|Padrão
+142|Híbrido
+143|Subagentes
+144|Reservas
+145|Entre para usar os modelos deles.
+146|Qual IA te responde.
+147|Entre na aba Contas primeiro.
+148|Modo leve
+149|Para modelos pequenos ou locais. Menos recursos.
+150|Um modelo diferente para cada tipo de tarefa.
+151|Usando {0} nesta tarefa
+152|Usar modelos híbridos
+153|Ou diga um: \"usa o Opus nisso\".
+154|Colocar todas as tarefas em
+155|Escolher…
+156|Modelo padrão
+157|{0} está no limite até {1}
+158|{0} está no limite; vou tentar de novo daqui a pouco
+159|Ordem: {0}
+160|Nenhum
+161|Até dois, tentados em ordem.
+162|Usando {0} por enquanto
+163|Usar modelos reserva
+164|Troca quando um modelo chega no limite.
+165|Primeira reserva
+166|Segunda reserva
+167|Codex (sem janela)
+169|Codex indisponível: {0}
+170|ainda não verificado.
+171|Motor e modelo do {0}
+172|Especialistas a quem eu passo trabalho em segundo plano.
+173|Usar subagentes
+174|Até três ao mesmo tempo. Eles me dão retorno.
+175|Repassar
+176|Quando eu pedir
+177|Por conta própria também
+178|Também repasso tarefas longas por conta própria.
+179|Só quando você pedir um agente.
+180|{0} Usa {1}.
+181|Seguir o híbrido
+182|Desconectar
+183|llama.cpp, vLLM, oMLX ou qualquer servidor compatível com OpenAI.
+184|Outro servidor
+185|Adicionar servidor
+186|Cancelar a adição do servidor
+187|Adicionar um servidor
+188|Nome do servidor
+189|Nome
+190|Endereço do servidor
+191|Chave de API (opcional)
+192|Os modelos dele enxergam imagens
+193|A maioria dos servidores não informa, então me diga.
+194|Visual
+195|Tamanho
+196|Cada visual tem o próprio nome e voz.
+197|O meu tamanho na sua tela.
+198|Agora eu sou o {0}.
+199|Me troca para {0}, com a própria voz de {1}.
+200|Verificando o VoiceStudio…
+201|Conectado{0}
+202|O VoiceStudio não está disponível.
+203|Verificar o VoiceStudio de novo
+204|Voz para {0}
+205|Voz do VoiceStudio
+206|Padrão do motor
+207|Salve uma voz no VoiceStudio (clone ou crie uma) para escolher aqui.
+210|{0}Chave
+211|Modo de voz
+212|Como eu converso com você.
+213|Clássico
+214|Ao vivo
+215|Eu escuto, penso e depois falo, uma frase por vez.
+216|Uma chamada do Gemini Live sem usar as mãos: fale por cima de mim quando quiser.
+217|Respostas faladas
+218|Me ouvir, além de me ler.
+219|Respostas
+220|Só texto
+221|Voz e texto
+222|Adicione uma chave do {0} para me ouvir falar.
+223|Eu respondo só por escrito.
+224|Eu também falo as respostas em voz alta, na voz abaixo{0}.
+225|. Precisa de uma chave do {0}
+226|Serviço de voz
+227|Uma voz para cada visual, interpretada com sentimento. Cobrado na sua conta da Fish Audio.
+228|As vozes do Google: escolha uma de 30. Cobrado na sua conta do Google AI Studio.
+229|O app gratuito VoiceStudio neste computador, no motor e nas vozes que você configurou nele. Nada sai do seu computador.

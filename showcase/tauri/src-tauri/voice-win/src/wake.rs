@@ -3,7 +3,8 @@
 // count too ("Jervis", "Jarvis's", "Jar vis"). The name can be the user's own ("Hey Friday"); the greeting stays, so
 // the name alone in a sentence never wakes it.
 
-const GREETINGS: [&str; 5] = ["hey", "hi", "hay", "heya", "hiya"];
+// Em português também: "Ei Jarvis", "Oi Jarvis", "Olá Jarvis", "Coé Jarvis".
+const GREETINGS: [&str; 11] = ["hey", "hi", "hay", "heya", "hiya", "ei", "oi", "ola", "olá", "coe", "coé"];
 const DEFAULT_NAMES: [&str; 1] = ["jarvis"];
 
 pub struct WakeWord {

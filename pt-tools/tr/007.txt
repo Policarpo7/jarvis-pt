@@ -1,0 +1,351 @@
+1700|Só o círculo mais novo
+1701|Só o seu círculo mais novo vai, mesmo um que fecha quando você solta.
+1702|Segundo cérebro na configuração
+1703|A configuração pergunta onde ficam as suas anotações. Posso criar uma pasta para elas na sua Área de Trabalho.
+1704|Com o seu nome
+1705|Um segundo cérebro novo leva o seu nome, com OS no fim, como EricTech OS.
+1706|Segundo cérebro novo mais rápido
+1707|Criar uma nova agora começa na sua Área de Trabalho, com esse nome.
+1708|A configuração mantém as suas pastas
+1709|Rodar a configuração de novo no mesmo segundo cérebro mantém as pastas que você escolheu.
+1710|Ei Jarvis no Ao vivo
+1711|Com a palavra de ativação ligada, dizer Ei Jarvis no Ao vivo abre uma chamada, como um toque nas teclas.
+1712|Sem pensamento solto
+1713|As notas de planejamento do Gemini não aparecem nem são lidas mais antes da minha resposta.
+1714|Construtores do Codex podem escrever
+1715|Um Construtor do Codex agora pode criar arquivos, só na própria pasta.
+1716|Modelos do Codex que funcionam
+1717|Os modelos do Codex oferecidos são os que a sua conta pode usar.
+1718|Direto para o app
+1719|Quando me pedem para mexer num app, eu uso a tela na hora em vez de ler o meu próprio código.
+1720|Respostas com título ficam
+1721|Uma resposta que começa com um título em negrito, como Resumo da manhã, aparece inteira.
+1722|Respostas com título em fluxo
+1723|Essas respostas agora aparecem e são faladas conforme chegam, não só no fim.
+1724|O Codex para de escrever
+1725|Desligue Permitir ações e um Construtor do Codex para de mudar arquivos no turno seguinte.
+1726|A sua Área de Trabalho de verdade
+1727|O segundo cérebro novo vai para a sua Área de Trabalho de verdade, mesmo com OneDrive ou outro idioma.
+1728|Despedida não liga chamada
+1729|Depois que você desliga no Ao vivo, as minhas últimas palavras não me acordam nem começam outra chamada.
+1730|Circular numa chamada
+1731|No Ao vivo, segure ⌃⌘ e circule uma parte da tela para me mostrar, igual ao Clássico.
+1732|Uma voz por vez
+1733|No Ao vivo, um círculo ou ⌃⌥A para primeiro uma resposta digitada, para a gente não falar ao mesmo tempo.
+1734|Para antes nos passos que falham
+1735|No Ao vivo, quando o mesmo passo num app continua falhando, eu paro e olho em vez de repetir.
+1736|Repasses honestos
+1737|Só digo que o meu operador está cuidando disso depois que ele começou de verdade.
+1738|Cliques em janelas de aviso
+1739|Clicar pelo nome agora escolhe o que está na caixa de diálogo aberta, como Público.
+1740|Sem respostas dobradas
+1741|No Ao vivo, eu respondo uma vez só depois de fazer várias coisas ao mesmo tempo.
+1742|Respostas rápidas continuam rápidas
+1743|No Ao vivo, uma tarefa lenta num app não segura mais as minhas outras respostas.
+1744|Formulários seguem em frente
+1745|Um passo que falhou uma vez numa página de um formulário não me trava mais na próxima.
+1746|O botão certo, não uma caixinha
+1747|Clicar num botão pelo nome não marca mais uma caixinha que começa com as mesmas palavras.
+1748|Vê com as ações desligadas
+1749|Com as ações desligadas, eu ainda posso olhar a sua tela.
+1750|Chega de loops
+1751|Se um passo não muda nada três vezes, eu paro e olho em vez de repetir.
+1752|Tarefas longas em apps repassadas
+1753|No Ao vivo, tarefas longas entre apps vão para um agente operador enquanto a gente continua conversando.
+1754|Atualizações limpas
+1755|O instalador agora reinicia o Jarvis por completo ao atualizar.
+1756|O Ao vivo responde no seu idioma
+1757|O Ao vivo responde no idioma em que você fala com ele.
+1758|Esc desliga
+1759|Aperte Esc para encerrar uma chamada Ao vivo.
+1760|Todas as suas habilidades
+1761|Eu vejo todas as habilidades do seu segundo cérebro, e o Ao vivo registra as ferramentas que usa.
+1762|O Ao vivo pede o microfone
+1763|Depois de uma atualização, o Ao vivo dizia que não podia usar o microfone. Agora ele pede, como o Clássico.
+1764|As permissões ficam
+1765|As atualizações agora mantêm os seus OKs de Microfone, Tela e Acessibilidade. Dê mais uma vez depois desta.
+1766|Voz do Ao vivo na configuração
+1767|No Ao vivo, o passo das respostas pula Texto e Voz. É só escolher a voz do Gemini com que eu falo.
+1768|Escolha Clássico ou Ao vivo na configuração
+1769|A configuração pergunta Clássico ou Ao vivo primeiro. O Ao vivo vai direto para a sua chave do Gemini.
+1770|Gemini no passo de login
+1771|O Gemini agora fica ao lado do Claude e do ChatGPT. Toque nele e cole a sua chave grátis.
+1772|O Roamie agora é o Jarvis
+1773|O Roamie agora é o Jarvis em todo lugar; o visual Anime Girl foi removido.
+1774|Uma pergunta de permissão por vez
+1775|Quando eu precisava de vários OKs de uma vez, um cancelava o outro. Agora vêm um por um.
+1776|O microfone volta num Mac
+1777|Se o microfone do iPhone caía, eu parava de te ouvir até reiniciar. Agora eu troco.
+1778|As chaves salvam em PCs novos
+1779|Num PC Windows novo, salvar uma chave falhava com E30. Corrigido. Valeu, EpicMagicWiz!
+1780|Voz num Windows novinho
+1781|Alguns PCs não tinham arquivos de que a minha voz precisa, então ela nunca começava. Agora eu trago junto.
+1782|As listas de modelos cabem de novo
+1783|Nomes longos de modelos do OpenRouter espremiam a página Híbrido. Agora cabe de novo.
+1784|Os desenhos param de falhar
+1785|Alguns desenhos paravam com E20 quando um passo não tinha fala. Agora desenham.
+1786|Matemática falada certo
+1787|Quando eu falo, 3² é \"3 ao quadrado\", ÷ é \"dividido por\" e √ é \"a raiz quadrada de\".
+1788|Palavra de ativação no Windows e no Linux
+1789|Diga \"Ei Roamies\" para falar, sem teclas. Ligue em Escuta, Sem as mãos.
+1790|Listas para marcar
+1791|As listas que eu desenho agora são checklists. Marque, adicione e edite itens, e eu vejo o que mudou.
+1792|A cápsula em todo lugar
+1793|Escolha Cápsula em Onde eu apareço e eu abro do topo da tela, em qualquer computador.
+1794|Os cartões ficam quando pedem
+1795|Peça para eu manter um cartão na tela e o meu próximo desenho deixa ele lá.
+1796|Erros de modelo local claros
+1797|Quando um modelo no seu computador não carrega, eu digo isso em vez de culpar a internet.
+1798|Quieto quando escondido
+1799|Me esconder enquanto falo agora para a minha voz também.
+1800|Uma página de Habilidades
+1801|Habilidades, conexões e rotinas agora dividem uma página, com uma aba cada.
+1802|Descrições inteiras
+1803|Descrições longas quebram em mais linhas em vez de serem cortadas.
+1804|Remoção mais suave
+1805|Remover algo não pisca mais. Some aos poucos e a lista fecha o espaço.
+1806|Botões funcionam de primeira
+1807|Botões que aparecem embaixo do seu mouse agora aceitam o primeiro clique.
+1808|Me peça trabalho em horários marcados, como um resumo de notícias todo dia útil às 8.
+1809|Me dê o link do GitHub ou do skills.sh de uma habilidade para instalar, ou me ensine uma você mesmo.
+1810|Me peça para conectar Linear, Notion e outros. Eu acho o servidor e pergunto antes.
+1811|Uma pasta Roamies
+1812|As suas configurações, memória e conversas agora ficam na pasta Roamies, na sua pasta pessoal.
+1813|Conheça o Ultren
+1814|Uma máquina cromada de olhos brilhantes e um humor sombrio e grandioso. Experimente em Aparência.
+1815|Conheça o GlayOS
+1816|Uma IA de laboratório de um olho só. Seca, clínica, e toda tarefa é um teste.
+1817|O meu rosto sente
+1818|O meu rosto acompanha a minha voz: um sorriso quando estou feliz, uma careta quando estou triste.
+1819|Cada visual fala do seu jeito
+1820|Cada visual agora tem o próprio jeito de falar, não só a própria voz.
+1821|Uma equipe de especialistas a quem eu passo trabalho em segundo plano. Valeu, ihabfawaqa-hue!
+1822|Modelos híbridos e reserva
+1823|Misture modelos, troque quando um chega no limite, defina o esforço por modelo. Valeu, ihabfawaqa-hue!
+1824|Escolha o idioma em que você fala, para eu ouvir árabe e hebraico. Valeu, ihabfawaqa-hue!
+1825|Respostas em árabe
+1826|O árabe aparece numa fonte própria, da direita para a esquerda, em todo lugar. Valeu, ihabfawaqa-hue!
+1827|Os agentes te ouvem
+1828|Os agentes recebem as suas palavras exatas, não só a minha leitura delas. Valeu, ihabfawaqa-hue!
+1829|VoiceStudio mais rápido
+1830|Ele fica aquecido, começa antes e mantém as respostas faladas curtas. Valeu, ihabfawaqa-hue!
+1831|Configurações mais arrumadas
+1832|Modelo, Escuta, Memória e Aparência agora têm abas.
+1833|Ajuda com o modelo de fala
+1834|Eu te levo para Escuta quando o modelo de fala precisa ser baixado. Valeu, mattschwarz!
+1835|O microfone fecha direito
+1836|O microfone não fica mais aberto depois de soltar rápido. Valeu, mattschwarz!
+1837|Claude depois das atualizações
+1838|Com o login do Claude, eu pego o Claude Code de que preciso depois das atualizações. Valeu, mattschwarz!
+1839|O seu modelo continua escolhido
+1840|Eu mantenho o modelo que você escolheu em vez de voltar. Valeu, JavierOIayo!
+1841|Fora do entalhe
+1842|Num Mac com entalhe, eu posso sair dele. Veja Onde eu apareço. Valeu, ihabfawaqa-hue!
+1843|Uma versão mais leve de mim para modelos pequenos ou locais, na página Modelo. Valeu, Hasnainbro!
+1844|Continuar ouvindo
+1845|O microfone pode abrir depois de cada resposta, pelo tempo que você quiser. Valeu, linuxlesslearner!
+1846|Eu posso seguir sem perguntar. As regras de segurança continuam valendo. Valeu, ihabfawaqa-hue!
+1847|As respostas começam antes
+1848|Eu preparo a minha voz enquanto você ainda está falando. Valeu, ihabfawaqa-hue!
+1849|Árabe e hebraico
+1850|O texto da direita para a esquerda agora é lido do jeito certo. Valeu, a8548363-hub!
+1851|Escolhendo um modelo
+1852|A configuração agora explica por que eu preciso de um modelo esperto, e quais baratos funcionam bem.
+1853|Erros de voz do Gemini
+1854|Quando o Gemini não consegue falar, eu digo por quê, e as chaves novas são testadas antes. Valeu, rajivyshah!
+1855|Voz suave no Linux
+1856|As respostas faladas não tocam mais aos pedaços no Linux. Valeu, namedtwilit!
+1857|Sem barra branca no Windows
+1858|A barrinha no fim da tela no Windows sumiu. Valeu, Iceman1Freeze!
+1859|Abrindo apps no Windows
+1860|Eu abro mais apps e as Configurações no Windows, e desenho mais. Valeu, walk7heaven37-svg!
+1861|Eu fico até o fim da resposta
+1862|Eu não sumo mais enquanto ainda estou falando ou te mostrando algo. Valeu, ihabfawaqa-hue!
+1863|Explicações a fundo
+1864|Me peça para explicar algo a fundo: cartões grandes, um passo por vez. Valeu, LeoU29935!
+1865|Em jogos em tela cheia eu vou para um painel na borda da tela. Valeu, LeoU29935!
+1866|Por cima no COSMIC
+1867|No COSMIC eu agora fico por cima dos seus apps, sem a caixa escura. Valeu, Swall-wg!
+1868|Mais servidores locais
+1869|Me rode no LM Studio ou em qualquer servidor compatível com OpenAI, não só no Ollama.
+1870|Escolha o seu microfone
+1871|Escolha em qual microfone eu escuto, ou deixe no automático.
+1872|Mude os seus atalhos
+1873|Uma nova página Atalhos deixa você mudar as teclas de falar e outros atalhos quando quiser.
+1874|Desligar o toque de perguntar
+1875|O toque rápido para digitar uma pergunta pode ser desligado se outro app usa ele.
+1876|Voz e Comportamento agora são Fala, Escuta, Atalhos, Rotinas e Geral.
+1877|Todos os modelos do OpenRouter
+1878|Agora eu listo todos os modelos do OpenRouter e do OpenCode, não só alguns.
+1879|O Qwen aponta no lugar certo
+1880|Os modelos Qwen locais agora apontam no lugar certo da sua tela.
+1881|Só modelos que enxergam
+1882|Modelos que não enxergam a sua tela não aparecem mais na lista de modelos.
+1883|Barulho de fundo
+1884|Um ventilador ou a TV podiam me deixar ouvindo por um minuto inteiro. Não mais. Valeu, JavierOIayo!
+1885|Instala junto do Node no Linux
+1886|No Linux, me instalar falhava se você já tinha o Node. Corrigido. Valeu, namedtwilit!
+1887|O Esc volta a funcionar no Linux
+1888|No Linux, o Esc podia parar de funcionar em outros apps depois de me usar. Valeu, namedtwilit!
+1889|Cartões de mapa mental
+1890|Me peça um mapa mental e clique num ramo para abrir os pontos dele. Valeu, LeoU29935!
+1891|Setas que se mexem
+1892|Setas e fluxogramas podem mostrar pontinhos andando para coisas que se deslocam. Valeu, LeoU29935!
+1893|Salvar um cartão como imagem
+1894|Um botão novo em cada cartão salva ele como imagem em Downloads. Valeu, LeoU29935!
+1895|A sua própria palavra de ativação
+1896|Num Mac, me acorde com o nome que você me deu, como Ei Jarvis. Valeu, LeoU29935!
+1897|Adiar por voz
+1898|Quando um lembrete toca, é só dizer adia 10 minutos. Valeu, LeoU29935!
+1899|Na primeira vez que você fala no dia, eu posso começar pelo que vence hoje. Valeu, LeoU29935!
+1900|Modo foco
+1901|Diga foco por 30 minutos e eu te cutuco se você se distrair. Valeu, LeoU29935!
+1902|Sincronizar entre computadores
+1903|Compartilhe lembretes e memória pelo iCloud ou OneDrive, criptografados. Valeu, LeoU29935!
+1904|Fica fora dos seus jogos
+1905|Num jogo em tela cheia, eu tiro o seu Roamie do caminho e todo clique vai para o jogo.
+1906|Os cartões abrem no tamanho certo
+1907|Agora eu abro um cartão pequeno, grande ou em tela cheia conforme o que eu mostro. Valeu, LeoU29935!
+1908|Funciona sobre apps em tela cheia
+1909|Num Mac, o seu Roamie agora aparece sobre apps e jogos em tela cheia em vez de se esconder.
+1910|Descrições inteiras das configurações
+1911|Algumas descrições de configurações eram cortadas. Aponte numa e você vê o texto inteiro.
+1912|A palavra de ativação funciona com AirPods
+1913|Com os AirPods, a palavra de ativação ficava cortando o seu áudio. Corrigido. Valeu, MASEGE!
+1914|Ele sabe que você está acordando ele
+1915|Dizer Ei Roamies às vezes me fazia achar que você tinha me chamado pelo nome errado. Não mais.
+1916|Sem estalo no som
+1917|Depois que eu respondia a um pedido pela palavra de ativação, o seu som abaixava por um instante. Não mais.
+1918|Palavra de ativação depois do Esc
+1919|Depois de cancelar com Esc, a palavra de ativação podia parar de te ouvir por minutos. Corrigido.
+1920|A pílula de escuta voltou
+1921|Depois de uma mudança de tela, a pílula de escuta podia parar de aparecer. Valeu, mattschwarz!
+1922|Fale no seu idioma
+1923|A entrada por voz do Mac estava presa no inglês. Agora usa o seu idioma. Valeu, eduardocodes!
+1924|Digitar funciona no Linux
+1925|No KDE, a caixa de pergunta muitas vezes ignorava a digitação depois de você usar outro app. Valeu, Cluttero!
+1926|Mande um agente
+1927|Diga \"manda um agente para…\" e um ajudante faz o serviço em segundo plano enquanto você trabalha.
+1928|Veja o que os agentes fizeram
+1929|Quando um agente termina, os arquivos dele aparecem no canto. Clique num para abrir.
+1930|Esta página! Depois de cada atualização eu te mostro o que mudou, bem aqui.
+1931|Chaves do OpenCode
+1932|Tem OpenCode Go ou créditos do OpenCode? Adicione a sua chave na página Modelo e use.
+1933|Leitura da web melhor
+1934|Melhorei como o Roamies pesquisa na web e lê páginas, então as respostas ficam mais limpas.
+1935|Fixar um cartão
+1936|Clique no alfinete de um cartão e ele fica parado até você fechar, mesmo trocando de app.
+1937|Redimensionar cartões
+1938|Arraste o canto de um cartão para aumentar ou diminuir, ou abra em tela cheia.
+1939|O primeiro clique funciona
+1940|Clicar em Permitir ou no painel com outro app na frente não fazia nada. Agora funciona.
+1941|O Roamie aparece depois da suspensão
+1942|Se o Roamies abria com a tela dormindo, o Roamie nunca aparecia. Corrigi isso.
+1943|Acompanha as suas telas
+1944|Conecte ou desconecte uma tela e o seu Roamie vai para onde as suas telas estão agora.
+1945|Falhas da tecla de falar
+1946|Segurar as teclas de falar às vezes era tomado como um atalho. Falar funciona direito agora.
+1947|Botões não ficam mais escondidos
+1948|A etiquetinha da tarefa podia cobrir Permitir e Não permitir. Agora ela sai da frente.
+1949|Comandos no Windows
+1950|No Windows, comandos com aspas falhavam. Agora rodam direito.
+1951|As dicas cabem no painel de novo
+1952|Diminuí as janelinhas de ajuda do painel para elas pararem de cobrir tudo.
+1953|Chega de processos do Claude soltos
+1954|Se o Roamies travava, o Claude Code continuava rodando em segundo plano. Agora eu fecho direito.
+1955|Os registros não crescem para sempre
+1956|Os registros dos ajudantes só cresciam. Agora eu corto para não ocuparem o seu disco.
+1957|Capturas antigas são limpas
+1958|Fiz o Roamies apagar as capturas de área que você manda quando termina de usar.
+1959|Vozes do Gemini
+1960|Adicionei as vozes do Gemini, do Google, para o seu Roamie falar. Escolha uma em Voz.
+1961|Vozes do VoiceStudio
+1962|Tem o app VoiceStudio? O Roamies agora pode usar as vozes dele, no seu próprio computador.
+1963|Conheça a Rita X
+1964|Adicionei um visual novo chamado Rita X. Experimente em Aparência.
+1965|O ícone da bandeja do Windows 11 fica
+1966|O Windows 11 vivia escondendo o ícone. Agora eu fixo ele ao lado do relógio.
+1967|Troque ou remova as suas chaves
+1968|Toda conta agora tem Trocar chave e Remover, então você nunca fica preso a uma chave velha.
+1969|Modelos locais com o Ollama
+1970|Adicionei o Ollama (beta), para o Roamies rodar em modelos de IA no seu próprio computador.
+1971|Erros em vez de travamentos
+1972|Quando um pedido falhava, o Roamies travava. Agora ele só te diz o que deu errado.
+1973|Respostas mais rápidas e baratas
+1974|Enxuguei as instruções do Roamies, então ele pensa um pouco mais rápido e custa um pouco menos.
+1975|Lembretes que se repetem
+1976|Peça um lembrete todo dia, semana ou mês e o Roamies mantém ele.
+1977|Digitar no Bloco de Notas funciona de novo
+1978|No Windows 11, digitar no Bloco de Notas saía embaralhado. Corrigi, emoji incluído.
+1979|É só dizer \"Ei Roamies\"
+1980|Num Mac agora dá para acordar o seu Roamie com a voz. Sem teclas.
+1981|Erros em português claro
+1982|Reescrevi as mensagens de erro para fazerem sentido, com um código curto se você precisar de ajuda.
+1983|Digite para perguntar
+1984|Toque ⌥⌘ (Ctrl+Shift no PC) e uma caixa de texto aparece perto do cursor. Você pode escolher as teclas.
+1985|Explicações que dá para ver
+1986|Pergunte como algo funciona e o Roamies desenha: fluxos, tabelas, gráficos, mapas e matemática.
+1987|Quizzes e modelos 3D
+1988|Ele pode te fazer um quiz, legendar fotos e mostrar peças se mexendo em 3D, como um motor.
+1989|Algo quebrado? Aperte Salvar diagnóstico em Sobre e me mande o arquivo.
+1990|Erros de microfone mais claros
+1991|Quando o microfone não funciona, o Roamies agora diz por quê e como resolver.
+1992|Um painel mais arrumado
+1993|Dividi listas longas em páginas, coloquei as atualizações no topo e adicionei um botão Sair.
+1994|Roamies no Linux (beta)
+1995|Trouxe o Roamies para o Linux, com voz e tudo. Funciona no X11 e no Wayland.
+1996|Veja ele trabalhar
+1997|O seu Roamie agora acompanha o cursor enquanto trabalha em outros apps.
+1998|Botões de permissão
+1999|Antes de o Roamies fazer algo arriscado, você recebe os botões Permitir e Não permitir.
+2000|Continue falando, sem as mãos
+2001|Depois de uma resposta, o Roamies continua ouvindo por um instante para você seguir a conversa.
+2002|Esc limpa os desenhos
+2003|Apertar Esc com desenhos na tela agora faz o que você espera.
+2004|As teclas vão para o app certo
+2005|As teclas que o Roamies aperta não caem mais em outro app por engano.
+2006|Contornos de janela alinhados
+2007|O contorno que o Roamies desenha em volta de uma janela agora fica certinho nas bordas.
+2008|O painel abre no tamanho inteiro
+2009|Em Macs com telas diferentes o painel abria pela metade ou na tela errada. Corrigido.
+2010|Chega de travadas silenciosas
+2011|Às vezes o Roamies simplesmente ficava quieto. Achei a causa e corrigi.
+2012|As conversas sobrevivem às atualizações
+2013|As suas conversas e respostas do Me conheça não somem mais depois de uma atualização.
+2014|O cursor de digitação voltou
+2015|O cursor piscando nas caixas de texto estava escondido. Agora dá para ver de novo.
+2016|Atualizações no painel
+2017|Quando uma atualização estiver pronta, você vê no topo do painel.
+2018|O Windows alcança
+2019|No Windows, o Roamies agora pode clicar e digitar para você, capturar uma área e circular coisas.
+2020|Salvar arquivos temporários no Windows
+2021|Uma verificação de segurança bloqueava sem motivo salvar arquivos temporários no Windows. Corrigido.
+2022|Apontar com mais precisão
+2023|Os anéis agora se ajustam certinho ao que está na tela, e o Roamies acha até letras soltas.
+2024|Marca todas as ocorrências
+2025|Pergunte onde algo está e o Roamies marca todos os lugares onde aparece, não só um.
+2026|Verificações de segurança mais firmes
+2027|Fechei algumas brechas por onde comandos arriscados podiam passar pelas verificações de segurança.
+2028|Volta sozinho de travamentos
+2029|Se o cérebro do Roamies trava, ele agora reinicia sozinho.
+2030|Instalação confiável no Mac
+2031|O download do Mac agora é autenticado pela Apple, então abre sem problema. Precisa do macOS 13.5+.
+2032|Aviso de privacidade
+2033|Escrevi exatamente o que o Roamies faz com os seus dados. Versão curta: eu não coleto nada.
+2034|Passos ditos uma vez, não duas
+2035|Os passos guiados às vezes eram lidos duas vezes. Agora você ouve cada um uma vez.
+2036|As atualizações baixam sem falhar
+2037|As atualizações falhavam quando o GitHub estava lento. Adicionei um caminho reserva para elas chegarem.
+2038|Chega de ler código em voz alta
+2039|Depois de reiniciar, o Roamies às vezes lia em voz alta as próprias ferramentas. Não mais.
+2040|Respostas da web no lugar certo
+2041|Os cartões de resposta da web abrem onde os cartões desenhados vão, e não rolam para o lado.
+2042|Os desenhos somem em páginas novas
+2043|Os desenhos ficavam na tela quando uma página demorava para ser lida. Agora somem direito.
+2044|Os desenhos acompanham a tela
+2045|Quando a página muda embaixo de um desenho, o Roamies apaga ele, em qualquer app.
+2046|Diminuí a espera antes de o Roamies começar a falar e dei mais variedade a cada voz.
+2047|Os cartões de foto se ajustam
+2048|Os cartões de foto agora se ajustam ao tamanho da imagem.
+2049|Parar para de verdade
+2050|Depois que você aperta Parar, as etiquetas de ferramentas que sobravam não ficam mais por aí.

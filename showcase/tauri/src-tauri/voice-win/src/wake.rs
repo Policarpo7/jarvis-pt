@@ -3,8 +3,10 @@
 // count too ("Jervis", "Jarvis's", "Jar vis"). The name can be the user's own ("Hey Friday"); the greeting stays, so
 // the name alone in a sentence never wakes it.
 
-// Em português também: "Ei Jarvis", "Oi Jarvis", "Olá Jarvis", "Coé Jarvis".
-const GREETINGS: [&str; 11] = ["hey", "hi", "hay", "heya", "hiya", "ei", "oi", "ola", "olá", "coe", "coé"];
+// Em português também: "Ei Jarvis", "Oi Jarvis", "Olá Jarvis", "Coé Jarvis", "Fala Jarvis", "E aí Jarvis", "Ô Jarvis",
+// "Salve Jarvis". E o nome sozinho no começo, seguido de pausa ("Jarvis, que horas são?", "Jarvis."), como a gente chama
+// alguém; "Jarvis é legal" (sem pausa depois do nome) continua não acordando.
+const GREETINGS: &[&str] = &["hey", "hi", "hay", "heya", "hiya", "ei", "oi", "ola", "olá", "coe", "coé", "fala", "ai", "aí", "eai", "eaí", "ô", "salve"];
 const DEFAULT_NAMES: [&str; 1] = ["jarvis"];
 
 pub struct WakeWord {
@@ -104,6 +106,22 @@ impl WakeWord {
                 closest = Some(closest.map_or(d, |c| c.min(d)));
                 if (d as i64) <= allowed && self.plausible(&name) && at_start {
                     let rest = text[end..].trim_start_matches(|c: char| !c.is_alphanumeric());
+                    return Scan { rest: Some(rest.trim().to_string()), distance: Some(d) };
+                }
+            }
+        }
+        // O nome sozinho, como primeira palavra, seguido de pausa (vírgula, ponto, ? ou !) ou de nada.
+        if let Some(first) = words.first() {
+            let mut candidates = vec![(first.word.clone(), first.end, self.allowed_edits())];
+            if words.len() > 1 {
+                candidates.push((first.word.clone() + &words[1].word, words[1].end, self.allowed_edits() - 1));
+            }
+            for (name, end, allowed) in candidates {
+                let d = self.distance(&name);
+                let after = text[end..].trim_start_matches(' ');
+                let paused = after.is_empty() || after.starts_with([',', '.', '!', '?', ';', ':']);
+                if (d as i64) <= allowed && self.plausible(&name) && paused {
+                    let rest = after.trim_start_matches(|c: char| !c.is_alphanumeric());
                     return Scan { rest: Some(rest.trim().to_string()), distance: Some(d) };
                 }
             }
@@ -210,6 +228,21 @@ mod tests {
             ("Hey", None),
             ("Hey. Jarvis", None),
             ("", None),
+            // Em português e o nome sozinho com pausa (adicionado).
+            ("Jarvis", Some("")),
+            ("Jarvis.", Some("")),
+            ("Jarvis, que horas são?", Some("que horas são?")),
+            ("Jarvis? Abre o Chrome", Some("Abre o Chrome")),
+            ("Járvis, abre o Chrome", Some("abre o Chrome")),
+            ("Jarvis é legal", None),
+            ("O Jarvis, que horas são", None),
+            ("Ei Jarvis, abre o Chrome", Some("abre o Chrome")),
+            ("Oi, Jarvis.", Some("")),
+            ("Fala Jarvis, tudo bem?", Some("tudo bem?")),
+            ("E aí, Jarvis, bom dia", Some("bom dia")),
+            ("Ô Jarvis", Some("")),
+            ("Salve Jarvis que horas são", Some("que horas são")),
+            ("Eu falei com o Jarvis, ele é bom", None),
         ] {
             check(&w, text, want);
         }

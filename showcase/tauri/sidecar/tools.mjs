@@ -176,6 +176,19 @@ export async function fitImage(file) {
   await run('sips', ['-Z', '1568', file]);
   return size();
 }
+/** Qual monitor tem o meio da janela (adicionado). bounds: [x, y, w, h] em pontos; monitores de "monitors". */
+export function monitorOf(ms, bounds) {
+  if (!Array.isArray(bounds) || bounds.length < 4 || !ms?.length) return null;
+  const cx = bounds[0] + bounds[2] / 2, cy = bounds[1] + bounds[3] / 2;
+  return ms.find((m) => cx >= m.bounds[0] && cx < m.bounds[0] + m.bounds[2] && cy >= m.bounds[1] && cy < m.bounds[1] + m.bounds[3]) ?? null;
+}
+/** "monitor 1 (the left one, the main one)": como o modelo e o usuário chamam cada monitor (adicionado). */
+export function monitorName(ms, m) {
+  const n = ms.length, side = n < 2 ? '' : m.n === 1 ? 'the left one' : m.n === n ? 'the right one' : 'a middle one';
+  const bits = [side, m.primary ? 'the main one' : ''].filter(Boolean);
+  return `monitor ${m.n}${bits.length ? ` (${bits.join(', ')})` : ''}`;
+}
+
 export const imageBlock = async (file, mediaType) => {
   const data = (await fs.readFile(file)).toString('base64');
   fs.unlink(file).catch(() => {});
@@ -348,7 +361,7 @@ export function createTools({ allowActions, ui, ask, openUrl, onCommitments, foc
 
   // The helper's screenshot: one window or app (even behind others), or the screen; shrunk by the helper itself.
   async function handsShot(file, t) {
-    const spec = t === 'screen' || t === 'front' || t.startsWith('window:') ? t : `app:${t}`;
+    const spec = t === 'screen' || t === 'front' || t.startsWith('window:') || /^screen:\d+$/.test(t) ? t : `app:${t}`;
     // Shot straight away, with nothing played on screen (Jarvis only shows a "looking" tag).
     // 1568 px is Claude's own cap; a bigger image gets shrunk again and its coordinates drift. The helper shrinks it
     // itself and says the final size; an older helper doesn't, so sips does it here.
@@ -364,9 +377,30 @@ export function createTools({ allowActions, ui, ask, openUrl, onCommitments, foc
     // Another window in front now: act_in_app's "front" is no longer the window read before.
     if (t === 'front' && lastRead && res.window?.id != null && res.window.id !== lastRead.win) lastRead = null;
     lastShot = !size || !bounds ? null : shotFits(area, ...size) ? { ...shotMap(area, ...size, scale), bounds, win: res.window?.id ?? null, turn } : { unmapped: true, turn };
-    const what = res.window ? `the ${res.window.app} window${res.window.title ? ` "${res.window.title}"` : ''}` : 'the whole screen';
+    const where = res.window && monitorsCache?.length > 1 ? monitorOf(monitorsCache, res.window.bounds) : null;
+    const what = res.window ? `the ${res.window.app} window${res.window.title ? ` "${res.window.title}"` : ''}${where ? `, on ${monitorName(monitorsCache, where)}` : ''}` : res.monitor ? monitorName(monitorsCache ?? [], monitorsCache?.find((m) => m.n === res.monitor) ?? { n: res.monitor, primary: res.primary }) : 'the whole screen';
     const dims = lastShot?.unmapped ? ` (it doesn't line up with the window on screen, so don't point or click by its pixels; use visible words)` : size ? shotUnits(...size, scale) : '';
     return { content: [{ type: 'text', text: `Screenshot of ${what}${dims}.` }, await imageBlock(file, 'image/jpeg')] };
+  }
+  // Dois monitores (adicionado): no Windows "screen" vira uma imagem de cada monitor, da esquerda para a direita, cada
+  // uma dizendo qual é (esquerda, direita, principal); "screen:N" é um monitor só, e nele dá para apontar e clicar.
+  let monitorsCache = null;
+  const loadMonitors = async () => {
+    if (process.platform !== 'win32' || !HANDS) return null;
+    const r = await hands('monitors').catch(() => null);
+    monitorsCache = Array.isArray(r?.monitors) ? r.monitors : null;
+    return monitorsCache;
+  };
+  async function allScreens(ms) {
+    const content = [{ type: 'text', text: `The user has ${ms.length} monitors. One picture per monitor, left to right. Pointing or clicking by pixels doesn't work on these; to point or click on one monitor, take_screenshot with target 'screen:N' first.` }];
+    for (const m of ms) {
+      const f = path.join(os.tmpdir(), `sidekick-${Date.now()}-${m.n}.jpg`);
+      const r = await hands('capture', f, `screen:${m.n}`, '1568').catch(() => null);
+      if (!r?.ok) { content.push({ type: 'text', text: `${monitorName(ms, m)}: couldn't capture it.` }); continue; }
+      content.push({ type: 'text', text: `${monitorName(ms, m)}:` }, await imageBlock(f, 'image/jpeg'));
+    }
+    lastShot = { unmapped: true, turn };
+    return { content };
   }
   // target: "screen", "front" (the window you're working in), an app name ("browser", "Safari", "Figma"),
   // or "window:<id>" from list_windows. Apps that are open but hidden or minimised are brought forward.
@@ -375,6 +409,10 @@ export function createTools({ allowActions, ui, ask, openUrl, onCommitments, foc
     // Windows without the helper (or when it fails on the whole screen): PowerShell's screenshot below.
     const viaHands = process.platform === 'darwin' || (process.platform === 'win32' && HANDS);
     const t = String(target || 'screen').trim();
+    if (viaHands && process.platform === 'win32') {
+      const ms = await loadMonitors();
+      if (t === 'screen' && ms?.length > 1) return allScreens(ms);
+    }
     const shot = viaHands ? await handsShot(file, t).catch((e) => { if (process.platform === 'win32' && t === 'screen') return null; throw e; }) : null;
     if (shot) return shot;
     if (process.platform === 'win32') {
@@ -822,7 +860,7 @@ export function createTools({ allowActions, ui, ask, openUrl, onCommitments, foc
   const tools = [
     {
       name: 'take_screenshot',
-      description: "Look at the user's screen. target: 'front' = just the window they're working in (best default when they say 'this' or 'here'), an app name like 'browser', 'Safari', 'Figma' or 'Notes' (works even if it's hidden behind other windows), 'window:<id>' from list_windows, or 'screen' for everything.",
+      description: "Look at the user's screen. target: 'front' = just the window they're working in (best default when they say 'this' or 'here'), an app name like 'browser', 'Safari', 'Figma' or 'Notes' (works even if it's hidden behind other windows), 'window:<id>' from list_windows, or 'screen' for everything. With more than one monitor, 'screen' gives one picture per monitor (left to right, each named: left, right, main) and 'screen:N' just monitor N (1 = the left one); a window's picture says which monitor it's on.",
       parameters: z.object({ target: z.string().optional() }), execute: screenshot,
     },
     // The hands helper's tools: on macOS always (they explain what's missing), elsewhere when the helper is there.

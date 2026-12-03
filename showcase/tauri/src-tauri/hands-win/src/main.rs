@@ -122,6 +122,14 @@ fn windows_main(cmd: &str, args: &[String]) -> ! {
             }
             out(o)
         }
+        // Os monitores da esquerda para a direita (adicionado): n (para "capture <out> screen:<n>"), se é o principal e
+        // a área em pontos de tela.
+        "monitors" => {
+            let list: Vec<Value> = win::monitors_in_order().iter().enumerate()
+                .map(|(i, m)| json!({ "n": i + 1, "primary": m.primary, "bounds": m.pt().ints() }))
+                .collect();
+            out(json!({ "ok": true, "monitors": list }))
+        }
         "locate" => {
             let Some(t) = arg(1) else { fail("usage: locate <target>") };
             if t == "screen" {
@@ -139,6 +147,12 @@ fn windows_main(cmd: &str, args: &[String]) -> ! {
                 let m = win::primary();
                 let Some(s) = capture::grab_screen(m.px) else { fail("Screen capture failed.") };
                 (s, json!({ "ok": true, "file": file, "what": "screen", "bounds": m.pt().ints() }))
+            } else if let Some(n) = target.strip_prefix("screen:").and_then(|n| n.parse::<usize>().ok()) {
+                // Um monitor só (adicionado): 1 = o da esquerda, na ordem de "monitors".
+                let ms = win::monitors_in_order();
+                let Some(m) = n.checked_sub(1).and_then(|i| ms.get(i)) else { fail(&format!("There's no monitor {n} (this computer has {}).", ms.len())) };
+                let Some(s) = capture::grab_screen(m.px) else { fail("Screen capture failed.") };
+                (s, json!({ "ok": true, "file": file, "what": "screen", "monitor": n, "primary": m.primary, "bounds": m.pt().ints() }))
             } else {
                 let Some(w) = resolve(target) else { fail(&no_window(target)) };
                 let Some((s, _)) = capture::grab_window(win::hwnd(w.id)) else { fail("Window capture failed.") };

@@ -4,6 +4,10 @@
 // said: the first one plays as it streams, the ones behind it are held until it's their turn. Raw 16-bit mono
 // PCM at 24 kHz comes back as base64 in server-sent events. Same shape as FishVoice, so the speaker can use either.
 import { CUE, VOICE_CUES } from './speech.mjs';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 
 export const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta';
 // Priciest first, like Fish's: a reply that fails on Flash before any audio is tried again on Flash Lite.
@@ -87,8 +91,8 @@ export async function geminiAccount(key, { fetchImpl = fetch, timeout = 6000 } =
  * It never says a failure is the key's fault: a 400 is also what an unknown voice gets. The speaker checks.
  */
 export class GeminiVoice {
-  constructor({ key, voice = GEMINI_DEFAULT_VOICE, model = GEMINI_MODEL, fetchImpl = fetch, onAudio, onEnd, onError, audioTimeout = 8000, maxInFlight = MAX_IN_FLIGHT }) {
-    Object.assign(this, { key, voice, model, fetchImpl, onAudio, onEnd, onError, audioTimeout, maxInFlight });
+  constructor({ key, voice = GEMINI_DEFAULT_VOICE, model = GEMINI_MODEL, fetchImpl = fetch, onAudio, onEnd, onError, audioTimeout = 8000, maxInFlight = MAX_IN_FLIGHT, windowsFallback = process.platform === 'win32', windowsSpeech: winSpeech }) {
+    Object.assign(this, { key, voice, model, fetchImpl, onAudio, onEnd, onError, audioTimeout, maxInFlight, windowsFallback, windowsSpeech: winSpeech });
     this.jobs = []; // one per sentence, in the order said: { text, style, chunks, state: waiting → running → done }
     this.head = 0; // the sentence whose audio is being handed on now
     this.state = 'open'; // open → ending → done
@@ -125,6 +129,7 @@ export class GeminiVoice {
 
   async run(job) {
     job.state = 'running';
+    if (this.windows) return this.runWindows(job);
     const arm = () => { clearTimeout(job.timer); job.timer = setTimeout(() => this.fail(new Error('Gemini stopped sending audio')), this.audioTimeout); };
     arm();
     try {
@@ -133,6 +138,23 @@ export class GeminiVoice {
         body: JSON.stringify(speechRequest(job.text, { voice: this.voice, model: this.model, style: [job.style, GEMINI_PACE].filter(Boolean).join(', ') })), signal: this.stopper.signal,
       });
       if (!r.ok) {
+        // Cota grátis acabou neste modelo de voz (adicionado): tenta a frase de novo no outro modelo de voz do Gemini,
+        // que tem a sua própria cota, e segue nele até o fim da resposta.
+        const other = GEMINI_MODELS.find((m) => m !== this.model);
+        if (r.status === 429 && other && !job.swapped) {
+          r.body?.cancel?.().catch?.(() => {});
+          clearTimeout(job.timer);
+          this.model = other; job.swapped = true;
+          return this.run(job);
+        }
+        // As duas cotas acabaram: no Windows, a voz em português do próprio Windows (grátis, sem limite) até o fim
+        // da resposta, em vez de ficar mudo.
+        if (r.status === 429 && this.windowsFallback) {
+          r.body?.cancel?.().catch?.(() => {});
+          clearTimeout(job.timer);
+          this.windows = true;
+          return this.runWindows(job);
+        }
         const said = (await r.text().catch(() => '')).match(/"message"\s*:\s*"((?:\\.|[^"\\])*)"/)?.[1];
         throw Object.assign(new Error(r.status === 429 ? 'Gemini is rate limiting (the free allowance may be used up for now)' : `Gemini: ${said ?? `error ${r.status}`}`), { status: r.status });
       }
@@ -170,6 +192,23 @@ export class GeminiVoice {
     this.drain();
   }
 
+  // A frase na voz do Windows (adicionado): o áudio inteiro de uma vez, no mesmo formato do Gemini (PCM 24 kHz).
+  async runWindows(job) {
+    clearTimeout(job.timer);
+    try {
+      const pcm = await (this.windowsSpeech ?? windowsSpeech)(job.text);
+      if (this.state === 'done') return;
+      if (!pcm?.length) throw new Error('Windows voice sent no audio');
+      job.chunks.push(this.whole(job, pcm));
+    } catch (e) {
+      return this.fail(e);
+    }
+    if (this.state === 'done') return;
+    job.state = 'done';
+    this.pump();
+    this.drain();
+  }
+
   // Hand on what's ready, in the order said; a sentence still streaming holds back the ones after it.
   drain() {
     while (this.state !== 'done' && this.head < this.jobs.length) {
@@ -201,4 +240,47 @@ export class GeminiVoice {
     err.heard = this.heard;
     this.onError?.(err);
   }
+}
+
+// ---------- voz do Windows (adicionado) ----------
+// A reserva quando a cota grátis de voz do Gemini acaba: a voz em português que vem no Windows (Microsoft Maria),
+// pela System.Speech do PowerShell, gravada em WAV de 16 bits mono a 24 kHz (o formato do Gemini) e lida de volta.
+// O texto vai por variável de ambiente, nunca na linha de comando.
+const WIN_PS = [
+  'Add-Type -AssemblyName System.Speech',
+  '$s=New-Object System.Speech.Synthesis.SpeechSynthesizer',
+  "$v=$s.GetInstalledVoices()|Where-Object{$_.Enabled -and $_.VoiceInfo.Culture.Name -eq 'pt-BR'}|Select-Object -First 1",
+  'if($v){$s.SelectVoice($v.VoiceInfo.Name)}',
+  '$s.Rate=1',
+  '$f=New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(24000,[System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen,[System.Speech.AudioFormat.AudioChannel]::Mono)',
+  '$s.SetOutputToWaveFile($env:JARVIS_TTS_OUT,$f)',
+  '$s.Speak($env:JARVIS_TTS_TEXT)',
+  '$s.Dispose()',
+].join(';');
+
+/** Só o que é para ler: sem marcas de tom ("<sussurrando>", "[risos]"). */
+export const speakable = (text) => String(text ?? '').replace(/<[^>]*>/g, ' ').replace(/\[[^\]]*\]/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** As amostras PCM de um arquivo WAV (o bloco "data"). */
+export function wavPcm(buf) {
+  for (let i = 12; i + 8 <= buf.length;) {
+    const id = buf.toString('ascii', i, i + 4), size = buf.readUInt32LE(i + 4);
+    if (id === 'data') return buf.subarray(i + 8, Math.min(buf.length, i + 8 + size));
+    i += 8 + size + (size % 2);
+  }
+  return Buffer.alloc(0);
+}
+
+export async function windowsSpeech(text, { timeout = 30000 } = {}) {
+  const say = speakable(text);
+  if (!say) return Buffer.alloc(0);
+  const out = path.join(os.tmpdir(), `jarvis-voz-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.wav`);
+  await new Promise((resolve, reject) => {
+    const p = spawn('powershell', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(WIN_PS, 'utf16le').toString('base64')],
+      { windowsHide: true, stdio: 'ignore', env: { ...process.env, JARVIS_TTS_TEXT: say, JARVIS_TTS_OUT: out } });
+    const t = setTimeout(() => { p.kill(); reject(new Error('Windows voice took too long')); }, timeout);
+    p.on('error', (e) => { clearTimeout(t); reject(e); });
+    p.on('close', (code) => { clearTimeout(t); code === 0 ? resolve() : reject(new Error(`Windows voice failed (${code})`)); });
+  });
+  try { return wavPcm(await fs.readFile(out)); } finally { fs.unlink(out).catch(() => {}); }
 }

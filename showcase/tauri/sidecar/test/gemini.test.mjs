@@ -129,10 +129,31 @@ assert.equal('annotations' in speechRequest('Hi.').input[0].content[0], false);
   assert.match(got.errors[0].message, /No matching speaker voice/);
   assert.equal(got.errors[0].status, 400); assert.equal(got.errors[0].heard, false); assert.equal(got.ended, 0);
 }
-{ // Too many requests.
-  const { v, got } = run({}, () => ({ ok: false, status: 429, text: async () => '{}' }));
+{ // Too many requests, on both voice models and with no Windows voice to fall back on: the error.
+  const { v, got, calls } = run({ windowsFallback: false }, () => ({ ok: false, status: 429, text: async () => '{}' }));
   v.say('Hi.'); await tick();
   assert.match(got.errors[0].message, /rate limiting/); assert.equal(got.errors[0].status, 429);
+  assert.equal(calls.length, 2, 'the other voice model was tried first (adicionado)');
+  assert.notEqual(calls[0].sent.model, calls[1].sent.model);
+}
+{ // Adicionado: a cota de um modelo de voz acabou; a frase sai no outro, e a resposta segue nele.
+  const { v, got, calls } = run({ model: 'gemini-3.8-flash-lite-tts', windowsFallback: false }, (c) => (c.sent.model === 'gemini-3.8-flash-lite-tts' ? { ok: false, status: 429, text: async () => '{}' } : null));
+  v.say('Oi.'); await tick();
+  assert.equal(calls.length, 2); assert.equal(calls[1].sent.model, 'gemini-3.8-flash-tts');
+  calls[1].body.push(audio([1, 2]) + DONE); calls[1].body.close(); await tick();
+  v.say('Tudo bem?'); await tick();
+  assert.equal(calls.length, 3); assert.equal(calls[2].sent.model, 'gemini-3.8-flash-tts', 'the next sentence goes straight to the model that works');
+  calls[2].body.push(audio([3, 4]) + DONE); calls[2].body.close(); v.end(); await tick();
+  assert.deepEqual(got.audio, [[1, 2], [3, 4]]); assert.equal(got.errors.length, 0); assert.equal(got.ended, 1);
+}
+{ // Adicionado: as duas cotas acabaram; a voz do Windows lê a frase e as próximas, sem gastar mais pedidos.
+  const said = [];
+  const windowsSpeech = async (text) => { said.push(text); return Buffer.from([5, 6, 7, 8]); };
+  const { v, got, calls } = run({ windowsFallback: true, windowsSpeech }, () => ({ ok: false, status: 429, text: async () => '{}' }));
+  v.say('Oi.'); await tick(); v.say('Tudo bem?'); v.end(); await tick(20);
+  assert.equal(calls.length, 2, 'both Gemini voice models tried once, then no more requests');
+  assert.deepEqual(said, ['Oi.', 'Tudo bem?']);
+  assert.deepEqual(got.audio, [[5, 6, 7, 8], [5, 6, 7, 8]]); assert.equal(got.errors.length, 0); assert.equal(got.ended, 1);
 }
 { // An error in the middle of the stream, after some audio: heard says so.
   const { v, got, calls } = run();

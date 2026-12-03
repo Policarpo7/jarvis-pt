@@ -790,7 +790,14 @@ impl Voice {
         let scan = self.wake.scan(&text);
         let Some(rest) = scan.rest else {
             if !text.is_empty() {
-                log(&format!("wake: heard {} words, not the phrase", wake::tokens(&text).len()));
+                let n = wake::tokens(&text).len();
+                // Adicionado: o que foi ouvido, só nas falas curtas (até 4 palavras: tentativas de chamar), para ver
+                // como o reconhecedor escreve o nome; conversas mais longas continuam fora do registro.
+                if n <= 4 {
+                    log(&format!("wake: heard {n} words, not the phrase: {:?}", text.trim()));
+                } else {
+                    log(&format!("wake: heard {n} words, not the phrase"));
+                }
             }
             return;
         };

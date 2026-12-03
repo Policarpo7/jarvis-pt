@@ -65,6 +65,13 @@ pub fn monitors() -> Vec<Mon> {
     hs.into_iter().filter_map(mon_info).collect()
 }
 
+/// Os monitores da esquerda para a direita (e de cima para baixo): "screen:1" é o da esquerda (adicionado).
+pub fn monitors_in_order() -> Vec<Mon> {
+    let mut ms = monitors();
+    ms.sort_by_key(|m| (m.px.left, m.px.top));
+    ms
+}
+
 pub fn primary() -> Mon {
     monitors().into_iter().find(|m| m.primary).unwrap_or(Mon { px: RECT { left: 0, top: 0, right: 1920, bottom: 1080 }, scale: 1.0, primary: true })
 }

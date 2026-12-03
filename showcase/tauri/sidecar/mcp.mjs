@@ -15,6 +15,23 @@ export const SECRET_MARK = '@jarvis-secret'; // an env or header value kept in t
 // The mark saved before the rename: still read as one, so kept keys keep working.
 export const isSecretMark = (v) => v === SECRET_MARK || v === '@roamies-secret';
 const PREFIX = (server) => `mcp__${server}__`;
+/** The secret store's name for one kept value of a server (field:key, e.g. env:TOKEN or oauth:clientSecret). */
+export const mcpSecretName = (server, key) => `mcp-${createHash('sha256').update(`${server}\0${key}`).digest('hex').slice(0, 16)}`;
+
+// (adicionado) Pre-registered OAuth clients that also need their secret, like Google's (no dynamic registration):
+// server name -> client secret, filled from the secret store when the server is connected. gg's OAuth provider
+// only knows a client id, so patchOAuthSecret teaches it to hand the secret to the SDK as well.
+export const OAUTH_SECRETS = new Map();
+export function patchOAuthSecret(Provider, secrets = OAUTH_SECRETS) {
+  if (!Provider?.prototype || Provider.prototype.__jarvisSecret) return;
+  const orig = Provider.prototype.clientInformation;
+  Provider.prototype.clientInformation = async function clientInformation() {
+    const info = await orig.call(this);
+    const s = secrets.get(this.serverName);
+    return info && s && this.clientId && info.client_id === this.clientId && !info.client_secret ? { ...info, client_secret: s } : info;
+  };
+  Provider.prototype.__jarvisSecret = true;
+}
 
 /** Where other apps keep their MCP lists: GG Coder's, and Claude Desktop's. */
 export function importPaths({ home = os.homedir(), platform = process.platform, env = process.env } = {}) {
@@ -38,13 +55,13 @@ export function toConfig(name, e = {}) {
 export const whereOf = (e) => (e.url ? e.url : [e.command, ...(e.args ?? [])].join(' '));
 
 // manager: gg's MCPClientManager (a fake in tests). secrets: { get, set, delete } from secrets.mjs.
-export function createMcp({ file = path.join(DIR, 'mcp.json'), secrets, manager = null, loadManager = defaultManager, paths = importPaths(), log = () => {} } = {}) {
+export function createMcp({ file = path.join(DIR, 'mcp.json'), secrets, manager = null, loadManager = defaultManager, paths = importPaths(), log = () => {}, hasTokens = defaultHasTokens, oauthLogin = defaultOAuthLogin } = {}) {
   const live = new Map(); // name → { ok, tools, error, requiresAuth, needsKey }
   let mgr = manager, started = null;
   const getManager = async () => (mgr ??= await loadManager());
   const read = () => { const j = readJson(file, { backup: true }); return j && typeof j.mcpServers === 'object' && j.mcpServers ? j : { mcpServers: {} }; };
   const write = (j) => writeJson(file, j, { backup: true });
-  const secretName = (server, key) => `mcp-${createHash('sha256').update(`${server}\0${key}`).digest('hex').slice(0, 16)}`;
+  const secretName = mcpSecretName;
 
   // The entry with its kept secrets filled in; `missing` names the ones the store doesn't have.
   async function resolved(name, entry) {
@@ -56,6 +73,12 @@ export function createMcp({ file = path.join(DIR, 'mcp.json'), secrets, manager 
         if (s) cfg[field][k] = s; else missing.push(k);
       }
     }
+    if (cfg.oauth && 'clientSecret' in cfg.oauth) {
+      const { clientSecret, ...rest } = cfg.oauth;
+      cfg.oauth = rest;
+      const s = isSecretMark(clientSecret) ? await secrets.get(secretName(name, 'oauth:clientSecret')).catch(() => null) : clientSecret;
+      if (s) OAUTH_SECRETS.set(name, String(s)); else missing.push('client secret');
+    }
     return { cfg, missing };
   }
   async function connect(name, entry) {
@@ -66,6 +89,11 @@ export function createMcp({ file = path.join(DIR, 'mcp.json'), secrets, manager 
     if (missing.length) { live.set(name, { ok: false, tools: [], needsKey: missing, error: `needs ${missing.join(', ')}` }); return live.get(name); }
     const [r] = await m.connectAllDetailed([cfg]);
     live.set(name, { ok: !!r?.ok, tools: r?.tools ?? [], error: r?.error ?? null, requiresAuth: !!r?.requiresAuth });
+    // (adicionado) Servers like Google's list their tools to anyone and only ask for sign-in on a call: with a
+    // pre-registered OAuth client and no tokens yet, show it as needing sign-in instead of "connected".
+    if (r?.ok && entry.url && entry.oauth && !(await hasTokens(name).catch(() => false))) {
+      live.set(name, { ok: false, tools: [], error: 'Requires login.', requiresAuth: true });
+    }
     log('mcp_connect', { name, ok: !!r?.ok, tools: r?.toolCount ?? 0, error: r?.error ? String(r.error).slice(0, 160) : null });
     return live.get(name);
   }
@@ -110,6 +138,7 @@ export function createMcp({ file = path.join(DIR, 'mcp.json'), secrets, manager 
     if (mgr) await mgr.disconnect(name).catch(() => {});
     live.delete(name);
     for (const field of ['env', 'headers']) for (const [k, v] of Object.entries(e[field] ?? {})) if (isSecretMark(v)) await secrets.delete(secretName(name, `${field}:${k}`)).catch(() => {});
+    if (isSecretMark(e.oauth?.clientSecret)) { await secrets.delete(secretName(name, 'oauth:clientSecret')).catch(() => {}); OAUTH_SECRETS.delete(name); }
     delete j.mcpServers[name];
     await write(j);
     return true;
@@ -130,8 +159,11 @@ export function createMcp({ file = path.join(DIR, 'mcp.json'), secrets, manager 
     const e = read().mcpServers[name];
     if (!e) throw new Error(`No connection called ${name}.`);
     if (!e.url) throw new Error(`${name} runs on this computer, so it has no sign-in.`);
-    const { cfg } = await resolved(name, e);
-    const r = await (await getManager()).login(cfg, onUrl);
+    const { cfg, missing } = await resolved(name, e);
+    if (missing.length) throw new Error(`${name} needs ${missing.join(', ')} before signing in.`);
+    // (adicionado) A pre-registered client (Google): gg's login only signs in when the server refuses to connect,
+    // and Google's answers without sign-in, so run the OAuth flow directly.
+    const r = cfg.oauth?.clientId ? await oauthLogin(cfg, onUrl) : await (await getManager()).login(cfg, onUrl);
     if (!r.ok) throw new Error(r.error || 'Sign-in didn\'t finish.');
     return connect(name, e);
   }
@@ -185,8 +217,76 @@ export function createMcp({ file = path.join(DIR, 'mcp.json'), secrets, manager 
 
 // gg's client, loaded only when a connection is first needed.
 async function defaultManager() {
-  const { MCPClientManager } = await import('@kenkaiiii/ggcoder/mcp');
+  const { MCPClientManager, McpOAuthProvider } = await import('@kenkaiiii/ggcoder/mcp');
+  patchOAuthSecret(McpOAuthProvider);
   return new MCPClientManager();
+}
+/** (adicionado) Google's consent page only hands out a refresh token (so the sign-in lasts) when asked for offline
+ *  access; harmless for other providers, so only Google's address is changed. */
+export function withOfflineAccess(u) {
+  const x = new URL(u);
+  if (x.hostname !== 'accounts.google.com') return u;
+  x.searchParams.set('access_type', 'offline');
+  x.searchParams.set('prompt', 'consent');
+  return x.toString();
+}
+
+/** (adicionado) OAuth sign-in with a pre-registered client, straight through the MCP SDK: opens the consent page,
+ *  waits for the browser to come back to gg's loopback address, and saves the tokens in gg's store, where gg's
+ *  connections then find (and renew) them. Resolves { ok, error }. */
+export async function defaultOAuthLogin(cfg, onUrl, { timeoutMs = 5 * 60_000, deps } = {}) {
+  const gg = deps?.gg ?? await import('@kenkaiiii/ggcoder/mcp');
+  const { auth } = deps?.sdk ?? await import('@modelcontextprotocol/client');
+  const http = deps?.http ?? (await import('node:http')).default;
+  patchOAuthSecret(gg.McpOAuthProvider);
+  const port = cfg.oauth?.callbackPort ?? gg.MCP_OAUTH_CALLBACK_PORT;
+  const store = deps?.store ?? new gg.McpOAuthStore();
+  // A fresh sign-in: old tokens (maybe from another client) would only be refreshed, never replaced.
+  await store.patch(cfg.name, { tokens: undefined, codeVerifier: undefined, state: undefined, discoveryState: undefined });
+  const provider = new gg.McpOAuthProvider({ serverName: cfg.name, store, clientId: cfg.oauth.clientId, callbackPort: port, onRedirect: (u) => onUrl(withOfflineAccess(String(u))) });
+  const state = await provider.state();
+  let settle;
+  const back = new Promise((res, rej) => { settle = { res, rej }; });
+  back.catch(() => {});
+  const page = (msg) => `<!doctype html><meta charset="utf-8"><title>Jarvis</title><body style="font:16px system-ui;padding:40px">${msg}</body>`;
+  const server = http.createServer((req, res) => {
+    const u = new URL(req.url || '/', `http://localhost:${port}`);
+    if (u.pathname !== '/oauth/callback') { res.writeHead(404); res.end(); return; }
+    if (u.searchParams.get('state') !== state) { res.writeHead(400, { 'content-type': 'text/html; charset=utf-8' }); res.end(page('Este link de login não é o que o Jarvis pediu. Tente entrar de novo pelo Jarvis.')); return; }
+    const err = u.searchParams.get('error'), code = u.searchParams.get('code');
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' });
+    res.end(page(err || !code ? 'O login não terminou. Pode fechar esta aba e tentar de novo pelo Jarvis.' : 'Pronto! O Jarvis está conectado. Pode fechar esta aba.'));
+    if (err || !code) settle.rej(new Error(err ? `Google said: ${err}` : 'No authorization code came back.'));
+    else settle.res({ code, iss: u.searchParams.get('iss') ?? undefined });
+  });
+  try {
+    await new Promise((res, rej) => { server.once('error', rej); server.listen(port, '127.0.0.1', res); });
+  } catch (e) {
+    return { ok: false, error: e?.code === 'EADDRINUSE' ? `Port ${port} is in use; close whatever is using it and try again.` : String(e?.message ?? e) };
+  }
+  const timer = setTimeout(() => settle.rej(new Error('Sign-in timed out waiting for the browser.')), timeoutMs);
+  timer.unref?.();
+  try {
+    const serverUrl = new URL(cfg.url);
+    const scope = typeof cfg.oauth.scope === 'string' && cfg.oauth.scope.trim() ? cfg.oauth.scope.trim() : undefined;
+    if (await auth(provider, { serverUrl, ...(scope ? { scope } : {}) }) === 'AUTHORIZED') return { ok: true };
+    const { code, iss } = await back;
+    const r = await auth(provider, { serverUrl, authorizationCode: code, iss, ...(scope ? { scope } : {}) });
+    return r === 'AUTHORIZED' ? { ok: true } : { ok: false, error: 'Sign-in did not finish.' };
+  } catch (e) {
+    return { ok: false, error: String(e?.message ?? e).slice(0, 300) };
+  } finally {
+    clearTimeout(timer);
+    server.close();
+    await store.patch(cfg.name, { codeVerifier: undefined, state: undefined }).catch(() => {});
+  }
+}
+
+// Whether gg's OAuth store (~/.gg/mcp-auth.json) holds sign-in tokens for a server.
+async function defaultHasTokens(name) {
+  const { McpOAuthStore } = await import('@kenkaiiii/ggcoder/mcp');
+  const e = await new McpOAuthStore().get(name);
+  return !!(e?.tokens?.access_token || e?.tokens?.refresh_token);
 }
 
 // ---------- the chat's tools ----------

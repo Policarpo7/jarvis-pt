@@ -47,7 +47,7 @@ import { QUESTIONS, openNote, answerTurn, wantsSkip, endsChat, splitTurn, plain,
 import { SpeechText, CueFilter, VOICE_CUES, LISTEN_SECS, listenWait, listensAfter } from './speech.mjs';
 import { createSpeaker, voiceProblemText, voiceWhy } from './speaker.mjs';
 import { createKokoro } from './kokoro.mjs';
-import { findSong, playSong, isBootStart, localDay, briefingPrompt } from './inicio.mjs';
+import { canPlay, findSong, playSong, isBootStart, localDay, briefingPrompt } from './inicio.mjs';
 import { studioUrl } from './voicestudio.mjs';
 import { LITE_BUDGET, LITE_TOOLS, LITE_TURNS, liteSystem } from './lite.mjs';
 import { handoffNote } from './quote.mjs';
@@ -3194,7 +3194,7 @@ if (mcp.status().some((s) => s.enabled)) setTimeout(() => mcp.ready().then(() =>
 
 // (adicionado) Ao ligar o PC: a música do usuário (~/Jarvis/inicio) baixinho enquanto o Jarvis lê a agenda do dia.
 // Só na abertura logo depois do Windows ligar, uma vez por dia (inicio.mjs).
-if (process.platform === 'win32' && config.onboarded && !onboarding && isBootStart({ lastDay: config.bootBriefDay })) {
+if (canPlay() && config.onboarded && !onboarding && isBootStart({ lastDay: config.bootBriefDay })) {
   config.bootBriefDay = localDay(); saveConfig();
   (async () => {
     await resumed;

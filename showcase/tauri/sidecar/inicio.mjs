@@ -1,4 +1,4 @@
-// (adicionado) Ao ligar o PC: o Jarvis toca baixinho a música que o usuário colocou em ~/Jarvis/inicio enquanto
+// (adicionado) Ao ligar o PC (Windows ou Mac): o Jarvis toca baixinho a música que o usuário colocou em ~/Jarvis/inicio enquanto
 // lê a agenda do dia. A música é um arquivo do próprio usuário (nada é baixado). Só acontece quando o Jarvis abre
 // logo depois do Windows ligar (não a cada vez que é aberto) e no máximo uma vez por dia.
 import { spawn } from 'node:child_process';
@@ -44,12 +44,20 @@ Remove-Item -LiteralPath $env:JARVIS_SONG_STOP -ErrorAction SilentlyContinue
 exit 0
 `;
 
-export function playSong(file, { volume = 0.15, maxSecs = 240, spawnImpl = spawn, tmp = os.tmpdir(), log = () => {} } = {}) {
+/** As plataformas em que a abertura toca música: Windows (MediaPlayer) e macOS (afplay, que já vem no sistema). */
+export const canPlay = (platform = process.platform) => platform === 'win32' || platform === 'darwin';
+
+export function playSong(file, { volume = 0.15, maxSecs = 240, spawnImpl = spawn, tmp = os.tmpdir(), platform = process.platform, log = () => {} } = {}) {
   const stopFile = path.join(tmp, `jarvis-musica-${process.pid}-${Date.now()}.stop`);
-  const child = spawnImpl('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', PLAYER], {
-    windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
-    env: { ...process.env, JARVIS_SONG: file, JARVIS_SONG_VOL: String(volume), JARVIS_SONG_MAX: String(maxSecs), JARVIS_SONG_STOP: stopFile },
-  });
+  // macOS: afplay toca o arquivo no volume pedido e para sozinho em maxSecs; parar = fechar o afplay (sem abaixar aos
+  // poucos, que o afplay não sabe fazer). O caminho vai como argumento, sem shell no meio.
+  const mac = platform === 'darwin';
+  const child = mac
+    ? spawnImpl('/usr/bin/afplay', ['-v', String(volume), '-t', String(maxSecs), file], { stdio: ['ignore', 'pipe', 'pipe'] })
+    : spawnImpl('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', PLAYER], {
+      windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'],
+      env: { ...process.env, JARVIS_SONG: file, JARVIS_SONG_VOL: String(volume), JARVIS_SONG_MAX: String(maxSecs), JARVIS_SONG_STOP: stopFile },
+    });
   let out = '', err = '';
   child.stdout?.on?.('data', (d) => { out += d; });
   child.stderr?.on?.('data', (d) => { err += d; });
@@ -61,7 +69,7 @@ export function playSong(file, { volume = 0.15, maxSecs = 240, spawnImpl = spawn
   return {
     done,
     /** Abaixa o volume aos poucos e para. */
-    fade() { if (stopped) return; stopped = true; try { fs.writeFileSync(stopFile, ''); } catch { this.kill(); } },
+    fade() { if (stopped) return; if (mac) return this.kill(); stopped = true; try { fs.writeFileSync(stopFile, ''); } catch { this.kill(); } },
     kill() { stopped = true; try { child.kill(); } catch { /* já fechou */ } },
   };
 }

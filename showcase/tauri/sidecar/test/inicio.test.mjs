@@ -2,7 +2,7 @@
 // Run: npm test
 import assert from 'node:assert/strict';
 import path from 'node:path';
-import { findSong, isBootStart, localDay, briefingPrompt, playSong } from '../inicio.mjs';
+import { canPlay, findSong, isBootStart, localDay, briefingPrompt, playSong } from '../inicio.mjs';
 
 // A música: o primeiro arquivo de áudio em ordem alfabética; sem pasta ou sem áudio, nada.
 assert.equal(findSong('C:/M', { readdir: () => ['leia-me.txt', 'b.mp3', 'a.WAV'] }), path.join('C:/M', 'a.WAV'));
@@ -29,5 +29,16 @@ assert.ok(!calls[0].args.join(' ').includes('Remove-Item C:/'), 'caminho fora do
 assert.equal(calls[0].opts.env.JARVIS_SONG, evil);
 assert.equal(calls[0].opts.env.JARVIS_SONG_VOL, '0.1');
 assert.equal(calls[0].opts.windowsHide, true);
+
+// macOS: afplay com o caminho como argumento (sem shell), volume e limite de tempo; parar fecha o afplay.
+calls.length = 0;
+let killed = 0;
+const fakeMac = (cmd, args, opts) => { calls.push({ cmd, args, opts }); return { on() {}, stdout: null, stderr: null, kill() { killed++; } }; };
+const m = playSong('/Users/x/Jarvis/inicio/música (1).mp3', { spawnImpl: fakeMac, volume: 0.15, maxSecs: 200, platform: 'darwin' });
+assert.equal(calls[0].cmd, '/usr/bin/afplay');
+assert.deepEqual(calls[0].args, ['-v', '0.15', '-t', '200', '/Users/x/Jarvis/inicio/música (1).mp3']);
+assert.ok(!calls[0].opts.shell);
+m.fade(); assert.equal(killed, 1);
+assert.equal(canPlay('darwin'), true); assert.equal(canPlay('win32'), true); assert.equal(canPlay('linux'), false);
 
 console.log('inicio ok');

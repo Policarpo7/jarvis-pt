@@ -136,6 +136,7 @@ export function speakable(text) {
     .replace(/(\*\*|__|\*|~~)(?=\S)([^*~]*?\S)\1/g, '$2') // bold, italic, strike
     .replace(/(?:^|\s)(?:~|\/)?(?:[\w.-]+\/){2,}[\w-]*(?:\.\w+)*/g, ' ') // file paths (the sentence's full stop stays)
     .replace(/\[([^\]]{1,40})\]/g, (m, inner, at, all) => (IS_CUE.test(m) || (LOOSE.test(m) && SENTENCE_START.test(all.slice(0, at))) ? m.toLowerCase() : inner)) // voice cues stay; [placeholders] lose their brackets (Fish would act them out)
+    .replace(/\b(\d{1,2})h(\d{2})?\b/g, (_, hh, mm) => (mm && mm !== '00' ? `${hh} e ${mm}` : hh)) // (pt) horas: 9h → "9", 9h30 → "9 e 30" (o "h" sozinho a voz lê como "agá")
     .replace(/[\s\S]+/, mathWords)
     .replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u{FE0F}\u{200D}\u{20E3}]/gu, '')
     .replace(/\(\s*\)|\[\s*\]/g, '')

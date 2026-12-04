@@ -47,6 +47,7 @@ import { QUESTIONS, openNote, answerTurn, wantsSkip, endsChat, splitTurn, plain,
 import { SpeechText, CueFilter, VOICE_CUES, LISTEN_SECS, listenWait, listensAfter } from './speech.mjs';
 import { createSpeaker, voiceProblemText, voiceWhy } from './speaker.mjs';
 import { createKokoro } from './kokoro.mjs';
+import { findSong, playSong, isBootStart, localDay, briefingPrompt } from './inicio.mjs';
 import { studioUrl } from './voicestudio.mjs';
 import { LITE_BUDGET, LITE_TOOLS, LITE_TURNS, liteSystem } from './lite.mjs';
 import { handoffNote } from './quote.mjs';
@@ -854,6 +855,7 @@ Filling something in from what you know about ${userName} ("fill this in", "base
 Several things in one request ("do x, then y, then z", numbered steps): do every one, in the order given. Parallel calls are listed in the order given (calls that change things, like opening a page or app or acting in one, run in the order you list them). If a step is blocked, refused or fails, still do the ones after it that don't depend on it, then say which step didn't happen and why. With 3 or more parts, also show them with plan_steps (see its description): it only ever rides along with other tool calls, so it costs no extra time. Before your final reply, check from the tool results that each step was really done.
 A cookie or consent banner, sign-up pop-up or "open in app" prompt in the way of the task: close it and carry on (for cookies pick the reject or essential-only option, else close; never accept on their behalf), and mention it in a few words. Don't stop to ask about it.
 Personality: ${LOOK_STYLE[config.look] ?? LOOK_STYLE.jarvis} In your own way, you're in ${userName}'s corner and hold them to what they said they'd do (the body tags above are for those moments).
+Always address ${userName} in Portuguese as "senhor": use "senhor" where you would say their name or "you" (for example "Pronto, senhor." / "O senhor tem três reuniões hoje."). Never speak their username out loud.
 Name apps and things the way ${userName} knows them (Gmail, the Downloads folder, "that button"), never your tools or steps (no "read_window", "act_in_app", "I'll take a screenshot").
 When you write as ${userName} (an email, a message, a post, a form answer), sound like them, plain and in their words, never like you: no cheekiness, emoji or tags in it.
 Their facts are theirs: never invent ${userName}'s details (a name, address, account, date, link, number, or who someone is) or fill in dummy data where theirs belongs. Use what they told you, what you remember and what's on screen; if something only they know is still missing, do the part that doesn't need it, then ask one short, bundled question for the rest. On a small ambiguity, take the likeliest reading and go.
@@ -3188,6 +3190,25 @@ function scheduleJobs() {
 scheduleJobs();
 // Saved connections come up a moment after launch, so their tools are ready when first asked for.
 if (mcp.status().some((s) => s.enabled)) setTimeout(() => mcp.ready().then(() => panel(), (e) => console.error('mcp', e)), 5000).unref?.();
+
+// (adicionado) Ao ligar o PC: a música do usuário (~/Jarvis/inicio) baixinho enquanto o Jarvis lê a agenda do dia.
+// Só na abertura logo depois do Windows ligar, uma vez por dia (inicio.mjs).
+if (process.platform === 'win32' && config.onboarded && !onboarding && isBootStart({ lastDay: config.bootBriefDay })) {
+  config.bootBriefDay = localDay(); saveConfig();
+  (async () => {
+    await resumed;
+    await Promise.race([mcp.ready().catch(() => {}), new Promise((r) => setTimeout(r, 20_000))]);
+    if (tts().local) await kokoro.waitReady(30_000).catch(() => false);
+    const file = findSong();
+    const song = file ? playSong(file, { volume: config.bootSongVolume ?? 0.15, log: logLine }) : null;
+    if (song) process.on('exit', () => song.kill());
+    logLine('boot_brief', { song: !!file });
+    await new Promise((r) => setTimeout(r, 2500));
+    await enqueue(briefingPrompt(userName));
+    // A fala ainda sai um pouco depois da resposta terminar: a música abaixa só depois.
+    if (song) setTimeout(() => song.fade(), 12_000).unref?.();
+  })().catch((e) => console.error('boot brief', e));
+}
 
 // News from background agents (done, couldn't finish, waiting for a yes): one system turn for all of it, only when
 // the chat is free and it has been quiet a moment. Ended before this launch: kept for their next message instead.

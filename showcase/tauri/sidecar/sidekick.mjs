@@ -1432,6 +1432,7 @@ const autoListenOn = () => VOICE_OK && !!config.voice && !!config.autoListen && 
 // The agents' news waits for a quiet moment (desk.tick): nothing running or queued, not listening, the last reply
 // typed out and said (reply_said, or 90 s), no field open, and none of that changing for 1.5 s.
 let voiceBusy = false, saidPending = false, saidCap = null;
+const saidWaiters = []; // (adicionado) quem espera a fala terminar (a música da abertura)
 const desk = newsDesk({
   gates: () => ({ busy, queued, barOpen: !!barAsk, voice: voiceBusy || liveCall.busy(), saidPending, autoListen: !!autoTurn, asking: pending.size > 0, onboarding, intro: !!intro, loggingIn: !!loggingIn }),
   news: () => agents.news(), markTold: (ids) => agents.markTold(ids), userName,
@@ -3035,7 +3036,7 @@ createInterface({ input: process.stdin }).on('line', (line) => {
     logLine('auto_listen', { turn: m.turn });
     send({ type: 'listen', wait: autoListenOn() ? listenSecs() : 8 });
   }
-  else if (m.type === 'reply_said') { if (!busy) { holdWake(false); saidPending = false; clearTimeout(saidCap); stir(); } }
+  else if (m.type === 'reply_said') { if (!busy) { holdWake(false); saidPending = false; clearTimeout(saidCap); stir(); for (const r of saidWaiters.splice(0)) r(); } }
   else if (m.type === 'listen_cancel') { autoTurn = null; send({ type: 'listen_cancel' }); } // Esc while the mic is on
   // A link clicked on the research card: web and mail links only.
   else if (m.type === 'open_link') { const v = checkLink(m.url); if (v.level === SAFE) openUrl(String(m.url)); else console.error('open_link blocked:', v.reason); }
@@ -3205,8 +3206,11 @@ if (process.platform === 'win32' && config.onboarded && !onboarding && isBootSta
     logLine('boot_brief', { song: !!file });
     await new Promise((r) => setTimeout(r, 2500));
     await enqueue(briefingPrompt(userName));
-    // A fala ainda sai um pouco depois da resposta terminar: a música abaixa só depois.
-    if (song) setTimeout(() => song.fade(), 12_000).unref?.();
+    // A música é só o fundo da introdução: abaixa quando a fala termina de verdade (reply_said), ou no máximo 90s depois.
+    if (song) {
+      if (saidPending) await new Promise((r) => { saidWaiters.push(r); setTimeout(r, 90_000).unref?.(); });
+      song.fade();
+    }
   })().catch((e) => console.error('boot brief', e));
 }
 

@@ -23,7 +23,7 @@ assert.match(p, /senhor/); assert.match(p, /google-agenda/); assert.match(p, /li
 const calls = [];
 const fake = (cmd, args, opts) => { calls.push({ cmd, args, opts }); return { on() {}, stdout: null, stderr: null, kill() {} }; };
 const evil = "C:/x/'; Remove-Item C:/ -Recurse; '.mp3";
-playSong(evil, { spawnImpl: fake, volume: 0.1 });
+playSong(evil, { spawnImpl: fake, volume: 0.1, platform: 'win32' });
 assert.equal(calls[0].cmd, 'powershell.exe');
 assert.ok(!calls[0].args.join(' ').includes('Remove-Item C:/'), 'caminho fora do comando');
 assert.equal(calls[0].opts.env.JARVIS_SONG, evil);

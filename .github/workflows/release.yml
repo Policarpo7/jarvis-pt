@@ -21,7 +21,7 @@ name: Release
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'mac-v*'] # (pt-br) mac-v*: só o Mac
   # (pt-br) Rodando à mão dá para compilar só o Mac: num repositório privado os minutos de macOS contam 10x.
   workflow_dispatch:
     inputs:
@@ -46,7 +46,7 @@ jobs:
       # helper) needs glibc 2.38, so this is the oldest base it links on (Ubuntu 24.04, Fedora 39, Debian 13).
       # (pt-br) Com plataformas=mac, só as duas primeiras.
       matrix:
-        include: ${{ fromJSON(inputs.plataformas == 'mac' && '[{"os":"macos-latest","target":"aarch64-apple-darwin","bundles":"app,dmg"},{"os":"macos-latest","target":"x86_64-apple-darwin","bundles":"app,dmg"}]' || '[{"os":"macos-latest","target":"aarch64-apple-darwin","bundles":"app,dmg"},{"os":"macos-latest","target":"x86_64-apple-darwin","bundles":"app,dmg"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc","bundles":"nsis"},{"os":"ubuntu-24.04","target":"x86_64-unknown-linux-gnu","bundles":"appimage,deb,rpm","beta":true}]') }}
+        include: ${{ fromJSON((inputs.plataformas == 'mac' || startsWith(github.ref_name, 'mac-')) && '[{"os":"macos-latest","target":"aarch64-apple-darwin","bundles":"app,dmg"},{"os":"macos-latest","target":"x86_64-apple-darwin","bundles":"app,dmg"}]' || '[{"os":"macos-latest","target":"aarch64-apple-darwin","bundles":"app,dmg"},{"os":"macos-latest","target":"x86_64-apple-darwin","bundles":"app,dmg"},{"os":"windows-latest","target":"x86_64-pc-windows-msvc","bundles":"nsis"},{"os":"ubuntu-24.04","target":"x86_64-unknown-linux-gnu","bundles":"appimage,deb,rpm","beta":true}]') }}
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.beta == true }}
     timeout-minutes: 60

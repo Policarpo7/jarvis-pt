@@ -5,6 +5,8 @@
 
 #[cfg(target_os = "macos")]
 mod fullscreen;
+#[cfg(windows)]
+mod fullscreen_win;
 #[cfg(target_os = "linux")]
 mod linux;
 mod sidecar;
@@ -128,6 +130,16 @@ fn to_onboarding(app: &AppHandle, msg: &Value) {
 }
 
 // ---------- commands called by the page ----------
+
+/// (adicionado) Um jogo em tela cheia está na frente (macOS: fullscreen.rs; Windows: fullscreen_win.rs).
+pub(crate) fn game_now() -> bool {
+    #[cfg(target_os = "macos")]
+    return fullscreen::GAME.load(Ordering::Relaxed);
+    #[cfg(windows)]
+    return fullscreen_win::GAME.load(Ordering::Relaxed);
+    #[cfg(not(any(target_os = "macos", windows)))]
+    false
+}
 
 /// Jarvis came on screen in this overlay (on), or left it: Esc is held only meanwhile.
 #[tauri::command]
@@ -258,9 +270,8 @@ fn set_hot(window: WebviewWindow, hot: bool) {
     if cfg!(target_os = "linux") {
         return;
     }
-    // A fullscreen game in front gets every click (fullscreen.rs).
-    #[cfg(target_os = "macos")]
-    let hot = hot && !fullscreen::GAME.load(Ordering::Relaxed);
+    // A fullscreen game in front gets every click (fullscreen.rs; Windows: fullscreen_win.rs).
+    let hot = hot && !game_now();
     OVERLAY_HOT.store(hot, Ordering::Relaxed);
     let _ = window.set_ignore_cursor_events(!hot);
 }
@@ -1985,6 +1996,8 @@ fn main() {
             snapshot::watch_screenshots(app.handle().clone());
             #[cfg(target_os = "macos")]
             fullscreen::watch(app.handle().clone());
+            #[cfg(windows)]
+            fullscreen_win::watch(app.handle().clone());
             spawn_sidecar(app.handle());
             Ok(())
         })

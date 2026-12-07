@@ -51,6 +51,9 @@ pub(crate) fn watch(app: AppHandle) {
             let was = GAME.swap(on, Ordering::Relaxed);
             if on != was {
                 eprintln!("[fullscreen] game {}", if on { "in front" } else { "gone" });
+                // (adicionado) O Esc vai para o jogo enquanto ele está na frente (voice.rs).
+                let a2 = app.clone();
+                let _ = app.run_on_main_thread(move || crate::voice::refresh_esc(&a2));
             }
             // Told again every 2 s while it lasts: overlays rebuilt meanwhile start out not knowing.
             if on != was || (on && n.is_multiple_of(4)) {

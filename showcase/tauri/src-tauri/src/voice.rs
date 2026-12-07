@@ -207,7 +207,6 @@ pub(crate) fn set_hotkey(slot: usize, accel: &str) -> Result<(), String> {
 /// works without clicking Jarvis first; that means other apps don't get Esc meanwhile, so it's held only
 /// while some overlay has Jarvis on screen. Must run on the main thread.
 pub(crate) fn set_esc(app: &AppHandle, label: &str, on: bool) {
-    use global_hotkey::hotkey::{Code, HotKey};
     let any = ESC_UP.with(|up| {
         let mut up = up.borrow_mut();
         if on {
@@ -219,6 +218,23 @@ pub(crate) fn set_esc(app: &AppHandle, label: &str, on: bool) {
         up.retain(|l| app.get_webview_window(l).is_some());
         !up.is_empty()
     });
+    apply_esc(any);
+}
+
+/// (adicionado) Um jogo em tela cheia entrou ou saiu da frente: o Esc é solto enquanto ele está lá (vai para o jogo),
+/// e volta a ser do Jarvis depois, se ele ainda estiver na tela. Must run on the main thread.
+pub(crate) fn refresh_esc(app: &AppHandle) {
+    let any = ESC_UP.with(|up| {
+        let mut up = up.borrow_mut();
+        up.retain(|l| app.get_webview_window(l).is_some());
+        !up.is_empty()
+    });
+    apply_esc(any);
+}
+
+fn apply_esc(any: bool) {
+    use global_hotkey::hotkey::{Code, HotKey};
+    let any = any && !crate::game_now();
     HOTKEYS.with(|h| {
         let mut h = h.borrow_mut();
         let Some((manager, _)) = h.as_mut() else { return };

@@ -19,6 +19,7 @@
   const mount = () => document.body?.prepend(el);
   if (document.body) mount(); else addEventListener('DOMContentLoaded', mount);
   const safe = () => R.safe ?? {};
+  const gameY = () => Math.round(innerHeight * 0.42);
   // On while switched on and a game is in front (macOS), or the front window filled the screen twice running (Windows).
   const update = () => set(S.enabled && (S.game || S.seen >= 2));
   function set(on) {
@@ -31,9 +32,10 @@
     get on() { return S.on; },
     width: W_PANEL,
     // Where cards start, from the top of the screen: below Jarvis.
-    top: TOP,
-    // Where Jarvis sits while it's on, or null.
-    dock: () => (S.on ? [innerWidth - (safe().right ?? 0) - W_PANEL / 2, (safe().top ?? 0) + 120] : null),
+    get top() { return R.gaming ? gameY() + 110 : TOP; },
+    // Where Jarvis sits while it's on, or null. (adicionado) Jogando no Windows (R.gaming): no meio da altura, longe do
+    // kill feed (canto de cima) e da munição (canto de baixo).
+    dock: () => (S.on ? [innerWidth - (safe().right ?? 0) - W_PANEL / 2, R.gaming ? gameY() : (safe().top ?? 0) + 120] : null),
     // { rect: the front window's bounds in screen points, enabled }. Two readings in a row before it switches on, so
     // a window that only passes through full screen doesn't flip it; one to switch off.
     front(m) {
@@ -49,6 +51,7 @@
   setInterval(() => {
     if (!!R.game !== S.game) { S.game = !!R.game; update(); }
     const agent = R.tiles?.find((t) => t.creature?.agent)?.creature.agent;
-    el.style.opacity = S.on && (agent?.visible || R.ink?.busy) ? '1' : '0';
+    // (adicionado) Jogando: sem a faixa escura, só o Jarvis (e cartões, se houver) por cima do jogo.
+    el.style.opacity = S.on && !R.gaming && (agent?.visible || R.ink?.busy) ? '1' : '0';
   }, 250);
 })();

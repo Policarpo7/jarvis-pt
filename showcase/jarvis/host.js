@@ -45,18 +45,11 @@
   // macOS: a fullscreen game is in front (fullscreen.rs). It holds the cursor, so every click is its own and the
   // Sidekick stops following the cursor (agent.js).
   window.__jarvisGame = (on) => { if (!window.Jarvis) return; Jarvis.game = !!on; if (on) setHot(false); };
-  // (adicionado) Windows, modo jogo (fullscreen_win.rs): com um jogo em tela cheia, o Jarvis fica só na voz. Nada é
-  // desenhado por cima do jogo (a fala continua: o áudio não depende do que está visível) e todo clique vai para o jogo.
+  // (adicionado) Windows, modo jogo (fullscreen_win.rs): com um jogo em tela cheia, o Jarvis vai para a borda direita
+  // (sidebar.js, sem a faixa escura) e só aparece enquanto está ativo; todo clique e o Esc vão para o jogo.
   window.__jarvisGaming = (on) => {
     if (!window.Jarvis) return;
-    Jarvis.game = !!on; if (on) setHot(false);
-    if (!document.getElementById('jarvis-gaming-style')) {
-      const st = document.createElement('style');
-      st.id = 'jarvis-gaming-style';
-      st.textContent = 'html.jarvis-gaming body{visibility:hidden!important;opacity:0!important;pointer-events:none!important}';
-      document.head.appendChild(st);
-    }
-    document.documentElement.classList.toggle('jarvis-gaming', !!on);
+    Jarvis.gaming = !!on; Jarvis.game = !!on; if (on) setHot(false);
   };
 
   // Linux: click-through by region. On Wayland the cursor can't be followed over other apps, so instead of flipping

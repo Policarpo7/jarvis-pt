@@ -6,7 +6,7 @@
 // Em português também: "Ei Jarvis", "Oi Jarvis", "Olá Jarvis", "Coé Jarvis", "Fala Jarvis", "E aí Jarvis", "Ô Jarvis",
 // "Salve Jarvis". E o nome sozinho no começo, seguido de pausa ("Jarvis, que horas são?", "Jarvis."), como a gente chama
 // alguém; "Jarvis é legal" (sem pausa depois do nome) continua não acordando.
-const GREETINGS: &[&str] = &["hey", "hi", "hay", "heya", "hiya", "ei", "oi", "ola", "olá", "coe", "coé", "fala", "ai", "aí", "eai", "eaí", "ô", "salve"];
+const GREETINGS: &[&str] = &["hey", "hi", "hay", "heya", "hiya", "ei", "oi", "ola", "olá", "coe", "coé", "fala", "ai", "aí", "eai", "eaí", "ô", "salve", "qué"];
 const DEFAULT_NAMES: [&str; 1] = ["jarvis"];
 // Adicionado: como o reconhecedor escreve "Jarvis" dito em português (visto no registro: "Javi.", "Já vi.", "Já vive.",
 // "J."). Só valem exatos (sem acento), e só onde o nome valeria: depois de um cumprimento ou sozinho com pausa, então
@@ -90,7 +90,9 @@ impl WakeWord {
         let mut closest: Option<usize> = None;
         for i in 0..words.len().saturating_sub(1) {
             let w = &words[i];
-            if !GREETINGS.contains(&w.word.as_str()) {
+            // "Coé" escrito em dois pedaços ("Que é", "Co é"): o "é" só vale logo depois deles (adicionado).
+            let coe = w.word == "é" && i >= 1 && matches!(words[i - 1].word.as_str(), "que" | "co");
+            if !GREETINGS.contains(&w.word.as_str()) && !coe {
                 continue;
             }
             let before = &text[if i == 0 { 0 } else { words[i - 1].end }..w.start];
@@ -283,6 +285,10 @@ mod tests {
             ("Eu já vi.", None),
             ("J. K. Rowling", None),
             ("Java", None),
+            // "Coé Jarvis" como o reconhecedor escreveu (adicionado, do registro).
+            ("Que é Javes.", Some("")),
+            ("Qué Jarvis, abre o Chrome", Some("abre o Chrome")),
+            ("Ele é Jarvis demais", None),
         ] {
             check(&w, text, want);
         }

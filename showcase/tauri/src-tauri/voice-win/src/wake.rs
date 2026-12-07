@@ -8,6 +8,10 @@
 // alguém; "Jarvis é legal" (sem pausa depois do nome) continua não acordando.
 const GREETINGS: &[&str] = &["hey", "hi", "hay", "heya", "hiya", "ei", "oi", "ola", "olá", "coe", "coé", "fala", "ai", "aí", "eai", "eaí", "ô", "salve"];
 const DEFAULT_NAMES: [&str; 1] = ["jarvis"];
+// Adicionado: como o reconhecedor escreve "Jarvis" dito em português (visto no registro: "Javi.", "Já vi.", "Já vive.",
+// "J."). Só valem exatos (sem acento), e só onde o nome valeria: depois de um cumprimento ou sozinho com pausa, então
+// "já vi esse filme" continua não acordando. "j" só vale como a fala inteira.
+const PT_ALIASES: &[&str] = &["javi", "javis", "javiz", "javes", "jarves", "jarvi", "jarvys", "javive", "jabis", "jarbis", "jaavis"];
 
 pub struct WakeWord {
     names: Vec<String>,
@@ -104,7 +108,7 @@ impl WakeWord {
             for (name, end, allowed) in candidates {
                 let d = self.distance(&name);
                 closest = Some(closest.map_or(d, |c| c.min(d)));
-                if (d as i64) <= allowed && self.plausible(&name) && at_start {
+                if ((d as i64) <= allowed && self.plausible(&name) || self.alias(&name)) && at_start {
                     let rest = text[end..].trim_start_matches(|c: char| !c.is_alphanumeric());
                     return Scan { rest: Some(rest.trim().to_string()), distance: Some(d) };
                 }
@@ -120,13 +124,22 @@ impl WakeWord {
                 let d = self.distance(&name);
                 let after = text[end..].trim_start_matches(' ');
                 let paused = after.is_empty() || after.starts_with([',', '.', '!', '?', ';', ':']);
-                if (d as i64) <= allowed && self.plausible(&name) && paused {
+                if ((d as i64) <= allowed && self.plausible(&name) || self.alias(&name)) && paused {
                     let rest = after.trim_start_matches(|c: char| !c.is_alphanumeric());
                     return Scan { rest: Some(rest.trim().to_string()), distance: Some(d) };
                 }
             }
         }
+        // "J." sozinho: o nome cortado, como a fala inteira.
+        if self.custom.is_none() && words.len() == 1 && fold(&words[0].word) == "j" {
+            return Scan { rest: Some(String::new()), distance: Some(5) };
+        }
         Scan { rest: None, distance: closest }
+    }
+
+    /// Adicionado: um jeito português de escrever o nome padrão (ver PT_ALIASES).
+    fn alias(&self, word: &str) -> bool {
+        self.custom.is_none() && PT_ALIASES.contains(&fold(word).as_str())
     }
 
     fn distance(&self, word: &str) -> usize {
@@ -168,6 +181,21 @@ pub fn tokens(text: &str) -> Vec<Token> {
         push(s, text.len(), &mut out);
     }
     out
+}
+
+/// Sem acentos (á -> a, ç -> c), para comparar o que foi escrito em português.
+fn fold(w: &str) -> String {
+    w.chars()
+        .map(|c| match c {
+            'á' | 'à' | 'â' | 'ã' | 'ä' => 'a',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'í' | 'ì' | 'î' | 'ï' => 'i',
+            'ó' | 'ò' | 'ô' | 'õ' | 'ö' => 'o',
+            'ú' | 'ù' | 'û' | 'ü' => 'u',
+            'ç' => 'c',
+            c => c,
+        })
+        .collect()
 }
 
 fn edits(a: &str, b: &str) -> usize {
@@ -243,6 +271,18 @@ mod tests {
             ("Ô Jarvis", Some("")),
             ("Salve Jarvis que horas são", Some("que horas são")),
             ("Eu falei com o Jarvis, ele é bom", None),
+            // Como o reconhecedor escreve o nome dito em português (adicionado, do registro).
+            ("Javi.", Some("")),
+            ("Já vi.", Some("")),
+            ("Já vive.", Some("")),
+            ("J.", Some("")),
+            ("Já vi, que horas são?", Some("que horas são?")),
+            ("Ei Javi, abre o Chrome", Some("abre o Chrome")),
+            ("Oi, já vi.", Some("")),
+            ("Já vi esse filme", None),
+            ("Eu já vi.", None),
+            ("J. K. Rowling", None),
+            ("Java", None),
         ] {
             check(&w, text, want);
         }

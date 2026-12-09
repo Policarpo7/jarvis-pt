@@ -19,17 +19,17 @@ compilada para macOS pelo GitHub Actions.
 
    Depois abra normalmente. O macOS vai pedir Microfone, Gravação de Tela e Acessibilidade: permita.
 
-## 2. Sincronizar com o Windows (pelo OneDrive)
+## 2. Sincronizar com o Windows (pelo Google Drive)
 
-Instale o **OneDrive** no Mac e entre com a mesma conta do Windows.
+Instale o **Google Drive para computador** no Mac e entre com a mesma conta do Windows. No Windows tudo fica em
+`G:\Meu Drive\gusta OS` (o segundo cérebro, com a pasta cifrada `Jarvis Sync` dentro).
 
-- **Memória e lembretes**: no menu do Jarvis, **Configurar a sincronização da memória**, e escolha a pasta do OneDrive
-  (no Mac ela fica em `~/Library/CloudStorage/OneDrive-Personal`). Use **a mesma frase-senha da sincronização** nas duas
+- **Memória e lembretes**: no menu do Jarvis, **Configurar a sincronização da memória**, e escolha a mesma pasta
+  (no Mac: `~/Library/CloudStorage/GoogleDrive-<sua conta>/Meu Drive/gusta OS`). Use **a mesma frase-senha da sincronização** nas duas
   máquinas. Tudo vai cifrado (AES-256) para a pasta `Jarvis Sync`, e cada computador grava só o próprio arquivo, então
   os dois podem estar abertos ao mesmo tempo sem um apagar o outro.
-- **Segundo cérebro (gusta OS)**: no Windows ele fica em `OneDrive\Jarvis\gusta OS`. No Mac, na página
-  **Segundo Cérebro**, escolha a pasta do seu segundo cérebro:
-  `~/Library/CloudStorage/OneDrive-Personal/Jarvis/gusta OS`.
+- **Segundo cérebro (gusta OS)**: é a mesma pasta. No Mac, na página **Segundo Cérebro**, escolha
+  `~/Library/CloudStorage/GoogleDrive-<sua conta>/Meu Drive/gusta OS`.
 - **Não sincronizam (de propósito)**: conversas, configurações (têm caminhos de cada sistema), chaves e senhas.
   Chaves ficam no Chaveiro do Mac e no cofre do Windows.
 
